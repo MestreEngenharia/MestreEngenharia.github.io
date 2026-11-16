@@ -7,6 +7,9 @@ function shell({ SERVICES, SITE }) {
   const ARROW = '<svg viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg>';
   const svcHref = s => '/' + (s.href ? s.href.replace(/^\.\.\//, '') : 'servicos/' + s.slug + '.html');
 
+  // Título da aba até 60 caracteres: a marca só entra quando cabe.
+  const fullTitle = t => (t + ' | Mestre Engenharia').length <= 60 ? t + ' | Mestre Engenharia' : t;
+
   const head = ({ title, desc, canonical, noindex }) => `<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -24,12 +27,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
 ${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
-<title>${title} | Mestre Engenharia</title>
+<title>${fullTitle(title)}</title>
 <meta name="description" content="${desc}">
 ${canonical ? `<link rel="canonical" href="${canonical}">` : ''}
 <link rel="icon" type="image/x-icon" href="/assets/img/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
-<meta property="og:title" content="${title} | Mestre Engenharia">
+<meta property="og:title" content="${fullTitle(title)}">
 <meta property="og:description" content="${desc}">
 <meta property="og:type" content="website">
 ${canonical ? `<meta property="og:url" content="${canonical}">` : ''}

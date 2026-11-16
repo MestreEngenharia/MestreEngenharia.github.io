@@ -8,11 +8,12 @@ const GUIAS = [
     slug: 'vistoria-de-imovel-novo',
     title: 'Vistoria de apartamento ou imóvel novo: como fazer, checklist e o que observar antes de receber as chaves',
     seoTitle: 'Vistoria de Apartamento Novo: Checklist e Como Fazer',
-    desc: 'Como fazer a vistoria de apartamento ou imóvel novo: checklist, o que observar, quem pode fazer, quanto custa e os prazos para reclamar vícios. Laudo com ART.',
+    desc: 'Como fazer a vistoria de apartamento ou imóvel novo: checklist, o que observar, quem pode fazer, quanto custa e os prazos para reclamar. Laudo com ART.',
+    resumo: 'A vistoria de imóvel novo é a conferência técnica feita antes de assinar o termo de recebimento das chaves. O engenheiro verifica acabamentos, instalações, esquadrias, impermeabilização e medidas, compara com o memorial de venda e registra os vícios em laudo com fotos e ART, que serve de prova para exigir os reparos da construtora.',
     crumb: 'Vistoria de imóvel novo',
     lead: 'O termo de recebimento das chaves é o momento em que o comprador mais tem força para exigir reparos. Este guia mostra o que conferir, quais prazos a lei garante e como um laudo técnico transforma a reclamação em prova.',
-    updated: '1º de novembro de 2026',
-    modified: '2026-11-01',
+    updated: '15 de novembro de 2026',
+    modified: '2026-11-15',
     services: ['vistorias', 'pericia'],
     wa: 'uma vistoria de imóvel novo',
     keywords: 'vistoria de imóvel novo, vistoria de apartamento novo, como fazer vistoria de apartamento novo, vistoria de recebimento de imóvel, checklist vistoria apartamento, entrega de chaves, vícios construtivos, Itajaí, Balneário Camboriú',
@@ -59,10 +60,11 @@ const GUIAS = [
     title: 'Usucapião extrajudicial em cartório: requisitos, passo a passo e a parte técnica (planta, memorial descritivo e ART)',
     seoTitle: 'Usucapião Extrajudicial: Requisitos, Planta e Memorial',
     desc: 'Como fazer usucapião extrajudicial em cartório em SC: requisitos, documentos, ata notarial e a planta com memorial descritivo e ART feita pelo engenheiro.',
+    resumo: 'O usucapião extrajudicial é o reconhecimento da propriedade pela posse, feito no registro de imóveis, sem processo judicial (art. 216-A da Lei 6.015/73). Exige advogado, ata notarial, certidões e planta com memorial descritivo assinados por profissional habilitado, com ART ou RRT, e pelos confrontantes. A parte técnica é a que o engenheiro entrega.',
     crumb: 'Usucapião extrajudicial',
     lead: 'Desde 2015 é possível reconhecer a propriedade por usucapião diretamente no registro de imóveis, sem processo judicial. O procedimento é conduzido por advogado, mas depende de um levantamento técnico assinado por engenheiro. Este guia explica essa parte.',
-    updated: '1º de novembro de 2026',
-    modified: '2026-11-01',
+    updated: '15 de novembro de 2026',
+    modified: '2026-11-15',
     services: ['regularizacao', 'topografia'],
     wa: 'planta e memorial para usucapião extrajudicial',
     keywords: 'usucapião extrajudicial, usucapião em cartório, como fazer usucapião extrajudicial, requisitos usucapião extrajudicial, quanto custa usucapião extrajudicial, planta e memorial descritivo usucapião, ART usucapião, ata notarial, georreferenciamento, Santa Catarina, Itajaí, Balneário Camboriú, Florianópolis',
@@ -113,11 +115,12 @@ const GUIAS = [
     slug: 'habite-se-obra-pronta',
     title: 'Habite-se em Itajaí e Santa Catarina: como tirar para obra pronta ou imóvel já construído',
     seoTitle: 'Habite-se: Como Tirar para Imóvel Já Construído',
-    desc: 'O que é o Habite-se, quem emite, documentos da prefeitura, como tirar para imóvel já construído ou diferente do projeto e como ligar à CND do INSS e à averbação.',
+    desc: 'O que é o Habite-se, quem emite, documentos da prefeitura e como tirar para imóvel já construído ou diferente do projeto, até a averbação na matrícula.',
+    resumo: 'O Habite-se é o certificado da prefeitura que atesta que a obra foi concluída conforme o projeto aprovado. Para obra pronta ou diferente do projeto, o caminho é aprovar o projeto como construído (as built), pedir a vistoria, emitir o Habite-se e, com a CND do INSS da obra, averbar a construção na matrícula.',
     crumb: 'Habite-se',
     lead: 'O Habite-se é o certificado da prefeitura que declara a obra concluída conforme o projeto aprovado. Sem ele não há averbação na matrícula, e sem averbação o imóvel não pode ser financiado nem vendido com segurança. Este guia mostra o caminho completo.',
-    updated: '1º de novembro de 2026',
-    modified: '2026-11-01',
+    updated: '15 de novembro de 2026',
+    modified: '2026-11-15',
     services: ['regularizacao', 'inss'],
     wa: 'Habite-se e averbação de construção',
     keywords: 'habite-se, habite-se Itajaí, habite-se Santa Catarina, como tirar habite-se, como tirar habite-se de imóvel já construído, quem emite o habite-se, averbação de construção, projeto de regularização, as built, CND INSS obra',
@@ -173,7 +176,13 @@ module.exports = function (ctx) {
 .guia ul,.guia ol{padding-left:24px;margin:8px 0 16px}
 .guia li{margin:7px 0}
 .guia a{color:inherit;text-decoration:underline}
-.guia .meta{font-size:.9rem;opacity:.75;margin-bottom:18px}
+.guia .meta{font-size:.9rem;opacity:.8;margin-bottom:18px}
+.guia .resp{margin:0 0 30px;padding:22px 24px;border-radius:14px;border-left:4px solid #BF9428;background:rgba(6,37,61,.05)}
+.guia .resp-tag{display:block;font-family:'Montserrat',sans-serif;font-weight:700;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:#BF9428;margin-bottom:8px}
+.guia .resp p{margin:0 0 16px;font-size:1.12rem;line-height:1.7;color:#06253D}
+.guia .resp .btn{padding:12px 20px;font-size:.72rem;text-decoration:none}
+.guia .cta .btn{text-decoration:none}
+.guia .cta-fim{margin-top:38px}
 .guia .cta{margin:34px 0 8px;padding:22px;border-radius:12px;background:rgba(201,169,97,.12);border:1px solid rgba(201,169,97,.45)}
 .guia .cta p{margin:0 0 14px}
 .guia .faq{margin-top:34px}
@@ -182,7 +191,7 @@ module.exports = function (ctx) {
 .guia .faq .faq-body{padding:4px 0 10px;line-height:1.7}
 .guia .rel{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .guia .rel a{display:inline-block;padding:10px 14px;border:1px solid rgba(0,0,0,.18);border-radius:8px;text-decoration:none;font-weight:600}
-@media(max-width:640px){.guia h2{font-size:1.2rem}.guia .cta .btn{width:100%;text-align:center}}
+@media(max-width:640px){.guia h2{font-size:1.2rem}.guia .cta .btn,.guia .resp .btn{width:100%;text-align:center}.guia .resp{padding:18px}}
 </style>`;
 
   const schema = g => JSON.stringify({
@@ -216,6 +225,11 @@ module.exports = function (ctx) {
     ]
   }, null, 1);
 
+  // Autoria visível: assinatura da empresa (decisão do Robson em 15/11/2026), com datas de publicação e de atualização.
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const dataBR = iso => { const [y, m, d] = iso.split('-'); return (+d === 1 ? '1º' : String(+d)) + ' de ' + MESES[+m - 1] + ' de ' + y; };
+  const byline = g => `Por <strong>Equipe técnica da Mestre Engenharia</strong>, registro CREA-SC 177486-6 · Publicado em ${dataBR(g.published || '2026-09-06')} · Atualizado em ${g.updated}`;
+
   const guiaPage = g => {
     const rel = g.services.map(slug => SERVICES.find(s => s.slug === slug)).filter(Boolean);
     const others = GUIAS.filter(x => x.slug !== g.slug);
@@ -226,7 +240,12 @@ module.exports = function (ctx) {
 <section class="section light">
   <div class="wrap">
     <article class="guia">
-      <p class="meta">Guia técnico · Atualizado em ${g.updated} · Mestre Engenharia, CREA-SC</p>
+      <p class="meta">${byline(g)}</p>
+      ${g.resumo ? `<div class="resp">
+        <span class="resp-tag">Resposta direta</span>
+        <p>${g.resumo}</p>
+        <a class="btn btn-line" href="${waFor(g.wa)}" target="_blank" rel="noopener">Tirar dúvida com um engenheiro ${ARROW}</a>
+      </div>` : ''}
       ${g.body}
       <div class="cta">
         <p><strong>Precisa deste serviço?</strong> Mande uma mensagem com a cidade e o tipo de imóvel. Respondemos no mesmo dia útil.</p>
@@ -243,6 +262,10 @@ module.exports = function (ctx) {
       <h2>Outros guias</h2>
       <div class="rel">
         ${others.map(o => `<a href="/guias/${o.slug}/">${o.crumb}</a>`).join('\n        ')}
+      </div>
+      <div class="cta cta-fim">
+        <p><strong>Ficou com dúvida ou quer contratar?</strong> Um engenheiro da Mestre responde pelo WhatsApp. Conte o seu caso e receba a proposta com escopo, valor e prazo.</p>
+        <a class="btn btn-gold" href="${waFor(g.wa)}" target="_blank" rel="noopener">Falar com um engenheiro no WhatsApp ${ARROW}</a>
       </div>
     </article>
   </div>

@@ -7,6 +7,24 @@ const SITE = 'https://www.mestreengenharia.com';
 const WA = 'https://wa.me/5547991550224?text=';
 const msg = t => WA + encodeURIComponent(`Olá, vim pelo site da Mestre Engenharia e preciso de ${t}.`);
 
+// Título da aba: até 60 caracteres. A marca só entra quando cabe (o Google já mostra o nome do site acima do título).
+const fullTitle = t => (t + ' | Mestre Engenharia').length <= 60 ? t + ' | Mestre Engenharia' : t;
+
+// Etapas do atendimento (seção "Como funciona" das páginas de serviço). Um serviço pode trazer as suas em `steps`.
+const STEPS = [
+  { t: 'Primeiro contato', p: 'Você conta o caso pelo WhatsApp e envia o que tiver em mãos: matrícula, projeto, fotos ou o processo. A gente indica o serviço certo.' },
+  { t: 'Proposta por escrito', p: 'Escopo, prazo e valor fechados antes de qualquer trabalho.' },
+  { t: 'Execução técnica', p: 'Vistoria, coleta de dados e análise conforme as normas da ABNT aplicáveis ao caso.' },
+  { t: 'Entrega e suporte', p: 'Laudo ou parecer assinado, com ART, e apoio nos desdobramentos, inclusive em juízo.' }
+];
+
+// Cidades atendidas num raio de 100 km de Itajaí (mesma lista da home e do schema).
+const CITIES = [
+  { t: 'Litoral Norte', c: 'Itajaí · Navegantes · Balneário Camboriú · Camboriú · Penha · Balneário Piçarras · Barra Velha · Itapema · Porto Belo · Bombinhas · Tijucas' },
+  { t: 'Vale do Itajaí', c: 'Blumenau · Brusque · Gaspar · Ilhota · Luiz Alves · Guabiruba · Indaial · Timbó · Pomerode · Botuverá · Nova Trento · São João Batista' },
+  { t: 'Norte e Grande Florianópolis', c: 'Joinville · Araquari · Jaraguá do Sul · Guaramirim · São Francisco do Sul · Governador Celso Ramos · Biguaçu · São José · Florianópolis' }
+];
+
 const ICONS = {
   check: '<path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 15-4-4 1.4-1.4L10 14.2l6.6-6.6L18 9l-8 8z"/>',
   doc: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm-1 7V3.5L18.5 9H13zM8 13h8v2H8v-2zm0 4h8v2H8v-2z"/>',
@@ -31,8 +49,8 @@ const SERVICES = [
     nav: 'Avaliação de Imóveis',
     title: 'Avaliação de Imóveis Urbanos e Rurais',
     h1: 'Avaliação de Imóveis Urbanos e Rurais em Itajaí e SC',
-    seoTitle: 'Avaliação de Imóveis e Laudo NBR 14653 em Itajaí e SC',
-    seoDesc: 'Engenheiro avaliador de imóveis em Itajaí, Balneário Camboriú e Florianópolis. Laudo NBR 14653 aceito por bancos, juízos e órgãos públicos. Orçamento no WhatsApp.',
+    seoTitle: 'Avaliação de Imóveis em Itajaí: Laudo NBR 14653 com ART',
+    seoDesc: 'Laudo de avaliação de imóveis em Itajaí e região, conforme a NBR 14653, aceito por bancos, juízes e cartórios. A partir de R$ 1.900. Proposta em um dia útil.',
     tagline: 'O valor justo e fundamentado do seu imóvel, com laudo conforme a NBR 14653. Aceito por bancos, juízos e órgãos públicos.',
     img: '../assets/img/fotos/1560518883-ce09059eeffa-w1600.webp',
     imgMobile: '../assets/img/fotos/1560518883-ce09059eeffa-w900.webp',
@@ -61,6 +79,7 @@ const SERVICES = [
     faq: [
       { q: 'Quanto custa um laudo de avaliação de imóvel?', a: 'Laudos de imóveis urbanos a partir de R$ 1.900. O valor final depende do tipo de imóvel (apartamento, casa, terreno, galpão ou área rural), da finalidade do laudo e da urgência. Enviamos a proposta com valor e prazo em até um dia útil pelo WhatsApp.' },
       { q: 'A avaliação é gratuita?', a: 'Não. O laudo de avaliação é um trabalho técnico conforme a NBR 14653, com vistoria, pesquisa de mercado, tratamento estatístico e ART de engenheiro registrado no CREA. O orçamento é enviado sem compromisso de contratação.' },
+      { q: 'Como saber quanto vale meu imóvel ou terreno?', a: 'O valor de mercado sai da comparação com imóveis semelhantes ofertados e vendidos na região, tratada por estatística, somada à análise de localização, área, padrão, conservação e do que o zoneamento permite construir. O laudo de avaliação documenta esse cálculo conforme a NBR 14653 e é assinado por engenheiro, com ART.' },
       { q: 'Qual a diferença entre avaliador de imóveis e corretor?', a: 'O corretor emite o PTAM, uma opinião de valor voltada à comercialização. O engenheiro avaliador, registrado no CREA e no IBAPE, elabora o laudo de avaliação conforme a NBR 14653, com pesquisa de mercado, tratamento estatístico e responsabilidade técnica (ART). É esse laudo que bancos, juízos e órgãos públicos exigem.' },
       { q: 'Fazem avaliação para inventário, partilha ou divórcio?', a: 'Sim. O laudo define o valor de mercado de cada bem para uma partilha justa entre herdeiros ou cônjuges e é aceito em processos judiciais e nos procedimentos extrajudiciais em cartório.' },
       { q: 'Quanto tempo leva uma avaliação de imóvel?', a: 'A maioria dos laudos urbanos fica pronta entre 7 e 15 dias depois da vistoria. Casos judiciais e rurais podem pedir mais tempo. Você recebe o prazo exato na proposta.' },
@@ -85,8 +104,8 @@ const SERVICES = [
     nav: 'Perícia e Assistência Técnica',
     title: 'Perícia Judicial e Assistência Técnica',
     h1: 'Perícia Judicial e Assistência Técnica em Itajaí e SC',
-    seoTitle: 'Perícia Judicial e Assistente Técnico em Itajaí: Perito Engenheiro',
-    seoDesc: 'Engenheiro perito judicial e assistente técnico para advogados em Itajaí, Florianópolis e todo o Sul: quesitos, pareceres e impugnação de laudos. +500 processos.',
+    seoTitle: 'Perícia de Engenharia em Itajaí: Perito e Assistente Técnico',
+    seoDesc: 'Perito engenheiro e assistente técnico em Itajaí e SC: quesitos, acompanhamento da perícia, parecer e impugnação de laudo. Mais de 500 nomeações judiciais.',
     tagline: 'Base técnica para decisões judiciais e apoio estratégico para advogados. Mais de 500 processos assessorados em SC, PR e RS.',
     img: '../assets/img/fotos/1450101499163-c8848c66ca85-w1600.webp',
     imgMobile: '../assets/img/fotos/1450101499163-c8848c66ca85-w900.webp',
@@ -111,6 +130,7 @@ const SERVICES = [
     ],
     norms: ['NBR 13752 · Perícias', 'NBR 14653 · Avaliações', 'CPC · arts. 464 a 480', 'IBAPE'],
     faq: [
+      { q: 'Vocês fazem perícia de engenharia em Itajaí e região?', a: 'Sim. A sede fica em Itajaí e atendemos Itajaí, Balneário Camboriú, Navegantes, Brusque, Blumenau, Joinville e Florianópolis. Atuamos como assistentes técnicos de advogados e empresas e, quando nomeados pelo juízo, como peritos. Em outras comarcas de Santa Catarina, do Paraná e do Rio Grande do Sul, atendemos sob consulta.' },
       { q: 'Vocês fazem perícia em ações trabalhistas?', a: 'Sim, por meio da frente de <a href="trabalhista.html">perícia e assistência técnica trabalhista</a>, voltada a insalubridade e periculosidade, com base nas NR 15, NR 16 e NR 6.' },
       { q: 'Quanto custa um laudo pericial ou parecer técnico?', a: 'Na atuação como assistente técnico, os honorários são definidos em proposta, conforme a complexidade do caso, o volume do processo e o número de vistorias. Quando somos nomeados peritos do juízo, os honorários são arbitrados pelo juiz e depositados pela parte responsável. Nos dois casos, o orçamento é enviado sem compromisso de contratação.' },
       { q: 'Qual a diferença entre perito judicial e assistente técnico?', a: 'O perito judicial é o engenheiro nomeado pelo juiz, atua com imparcialidade e responde ao juízo. O assistente técnico é contratado por uma das partes para formular quesitos, acompanhar a perícia e apresentar parecer sobre o laudo. Atuamos nas duas funções, nunca no mesmo processo.' },
@@ -124,8 +144,9 @@ const SERVICES = [
     slug: 'topografia',
     nav: 'Topografia e Drones',
     title: 'Topografia, Georreferenciamento e Drones',
-    seoTitle: 'Topografia, Georreferenciamento com Drone e INCRA em SC',
-    seoDesc: 'Georreferenciamento INCRA/SIGEF, aerofotogrametria com drone, locação de obra e cálculo de volumes em SC. Precisão para projetos, regularização e obras.',
+    h1: 'Topografia e Georreferenciamento com Drone em Itajaí e SC',
+    seoTitle: 'Topografia e Georreferenciamento em Itajaí e SC com Drone',
+    seoDesc: 'Levantamento topográfico, georreferenciamento INCRA/SIGEF e aerofotogrametria com drone em Itajaí e região. Planta, memorial e ART. Proposta pelo WhatsApp.',
     tagline: 'Precisão cartográfica para regularizar, projetar e construir: do georreferenciamento à aerofotogrametria com drone, da locação de obra ao monitoramento de estruturas.',
     img: '../assets/img/fotos/1610081340031-ea312b8a9d9a-w1600.webp',
     imgMobile: '../assets/img/fotos/1610081340031-ea312b8a9d9a-w900.webp',
@@ -152,6 +173,7 @@ const SERVICES = [
     norms: ['Norma INCRA · SIGEF', 'NBR 13133 · Levantamentos', 'ANAC · Operação de drones'],
     faq: [
       { q: 'Quanto custa um levantamento topográfico?', a: 'Depende da área, do relevo, da vegetação e da finalidade: cartório, projeto ou INCRA. Enviamos a proposta após conhecer o imóvel, com prazo definido.' },
+      { q: 'Fazem georreferenciamento e levantamento topográfico em Itajaí?', a: 'Sim. Atendemos Itajaí, Navegantes, Balneário Camboriú, Camboriú, Brusque, Blumenau e as demais cidades num raio de 100 km, com levantamento em campo e, quando indicado, drone. Para imóveis rurais mais distantes, o deslocamento entra na proposta.' },
       { q: 'Quais arquivos vocês entregam?', a: 'Planta, memorial descritivo e ART, além dos arquivos digitais em DWG, PDF e KML. No caso de voo com drone, também a ortofoto e o modelo digital do terreno.' },
       { q: 'Atendem imóveis rurais fora do litoral?', a: 'Sim. Fazemos georreferenciamento e levantamentos em todo o estado de Santa Catarina e em regiões vizinhas do Paraná e do Rio Grande do Sul.' },
       { q: 'O que é o georreferenciamento e quando é obrigatório?', a: 'É o levantamento que amarra os limites do imóvel a coordenadas oficiais. Para imóveis rurais, é obrigatório em transferências, desmembramentos, remembramentos e partilhas.' },
@@ -164,8 +186,9 @@ const SERVICES = [
     slug: 'regularizacao',
     nav: 'Regularização de Imóveis',
     title: 'Regularização de Imóveis e Regularização Fundiária',
-    seoTitle: 'Regularização de Imóveis, Habite-se e Usucapião em Itajaí',
-    seoDesc: 'Regularização de imóveis em Itajaí, Balneário Camboriú e Florianópolis: averbação, Habite-se, retificação de área, usucapião extrajudicial e REURB.',
+    h1: 'Regularização de Imóveis em Itajaí e Região: Habite-se, Averbação e Usucapião',
+    seoTitle: 'Regularização de Imóveis em Itajaí: Habite-se e Usucapião',
+    seoDesc: 'Regularização de imóveis em Itajaí e região: Habite-se, averbação de construção, retificação de área, usucapião em cartório e REURB. Proposta pelo WhatsApp.',
     tagline: 'Transformamos a sua propriedade em um ativo legalmente reconhecido, do alvará ao registro em cartório.',
     img: '../assets/img/fotos/1454165804606-c3d57bc86b40-w1600.webp',
     imgMobile: '../assets/img/fotos/1454165804606-c3d57bc86b40-w900.webp',
@@ -203,8 +226,9 @@ const SERVICES = [
     slug: 'vistorias',
     nav: 'Vistorias e Inspeções',
     title: 'Vistorias Cautelares, Laudos e Inspeções Técnicas',
-    seoTitle: 'Vistoria Cautelar de Vizinhança, Inspeção Predial e Imóvel Novo',
-    seoDesc: 'Vistoria de imóvel novo e entrega de chaves, inspeção predial (NBR 16747) e cautelar de vizinhança em Itajaí, Balneário Camboriú e Florianópolis.',
+    h1: 'Vistoria de Imóvel, Vistoria Cautelar e Inspeção Predial em Itajaí e SC',
+    seoTitle: 'Vistoria de Imóvel, Cautelar e Inspeção Predial em Itajaí',
+    seoDesc: 'Vistoria de imóvel novo, vistoria cautelar de vizinhança e inspeção predial (NBR 16747) em Itajaí e região. Laudo com fotos e ART. Proposta pelo WhatsApp.',
     tagline: 'Do recebimento de chaves à inspeção predial: o laudo técnico que evita litígios e protege quem constrói, compra e administra imóveis.',
     img: '../assets/img/fotos/1694521787799-ad4ad241cb39-w1600.webp',
     imgMobile: '../assets/img/fotos/1694521787799-ad4ad241cb39-w900.webp',
@@ -233,6 +257,7 @@ const SERVICES = [
     norms: ['NBR 16747 · Inspeção predial', 'NBR 12722 · Vizinhança', 'NBR 15575 · Desempenho', 'NBR 13752 · Perícias', 'IBAPE'],
     faq: [
       { q: 'Quanto custa uma vistoria de imóvel novo?', a: 'O valor varia com a área e o tipo do imóvel (apartamento, casa ou sala comercial) e com a região. Enviamos a proposta no mesmo dia pelo WhatsApp. O laudo com ART costuma custar uma fração dos reparos que ele evita que fiquem por sua conta.' },
+      { q: 'Fazem vistoria cautelar de vizinhança e inspeção predial em Itajaí e Balneário Camboriú?', a: 'Sim. Atendemos Itajaí, Balneário Camboriú, Navegantes, Camboriú, Itapema e região, para construtoras, condomínios, compradores e vizinhos de obra. O laudo sai com registro fotográfico e ART.' },
       { q: 'Preciso de engenheiro para a vistoria de entrega de chaves?', a: 'Não é obrigatório, mas faz diferença. A vistoria feita por engenheiro, com laudo fotográfico e ART, tem valor probatório: a construtora precisa reparar as não conformidades apontadas e, se houver litígio, o documento fundamenta a reclamação. Um checklist comum não tem o mesmo peso.' },
       { q: 'Fazem vistoria de imóvel para locação?', a: 'Sim. Vistoria de entrada e de saída com laudo fotográfico detalhado do estado do imóvel, útil para imobiliárias, locadores e locatários que querem evitar disputas ao fim do contrato.' },
       { q: 'A vistoria de vizinhança é obrigatória?', a: 'Muitos municípios exigem para liberar o alvará. E mesmo onde não é obrigatória, ela é a principal defesa da construtora contra alegações de danos que já existiam. O custo é pequeno perto do risco.' },
@@ -245,8 +270,9 @@ const SERVICES = [
     slug: 'incorporacao',
     nav: 'Incorporação e Viabilidade',
     title: 'Incorporação Imobiliária e Estudo de Viabilidade',
-    seoTitle: 'EVTE, Estudo de Viabilidade e Quadros da NBR 12721',
-    seoDesc: 'Estudo de viabilidade (EVTE), Quadros da NBR 12.721, tabela de vendas e aferição de INSS de obra para construtoras e incorporadoras em Santa Catarina.',
+    h1: 'Estudo de Viabilidade (EVTE) e Incorporação Imobiliária em Santa Catarina',
+    seoTitle: 'Estudo de Viabilidade (EVTE) e Quadros da NBR 12721 em SC',
+    seoDesc: 'Estudo de viabilidade técnica e econômica (EVTE), quadros da NBR 12721 e memorial de incorporação para construtoras em SC. Proposta pelo WhatsApp.',
     tagline: 'Da análise do terreno ao registro da incorporação: os números e os documentos técnicos que sustentam o seu empreendimento.',
     img: '../assets/img/fotos/1531973576160-7125cd663d86-w1600.webp',
     imgMobile: '../assets/img/fotos/1531973576160-7125cd663d86-w900.webp',
@@ -284,6 +310,7 @@ const SERVICES = [
     slug: 'ambiental',
     nav: 'Serviços Ambientais',
     title: 'Serviços Ambientais: Licenciamento, Laudos, Resíduos e Áreas Contaminadas',
+    h1: 'Licenciamento Ambiental, Laudos e PGRS em Itajaí e Santa Catarina',
     seoTitle: 'Licenciamento Ambiental, Laudos Ambientais e PGRS em Itajaí',
     seoDesc: 'Licenciamento ambiental no IMA/SC (LAP, LAI, LAO), laudos e perícias ambientais, PGRS, PGRSS, PGRCC, MTR, passivo, drenagem e CAR em Itajaí e SC.',
     tagline: 'Do diagnóstico do terreno à licença de operação: engenharia ambiental para empreendimentos, indústrias, postos, clínicas e imóveis rurais em Itajaí e Santa Catarina.',
@@ -382,6 +409,7 @@ const SERVICES = [
     slug: 'trabalhista',
     nav: 'Perícia Trabalhista',
     title: 'Perícia e Assistência Técnica Trabalhista em Engenharia',
+    h1: 'Perícia de Insalubridade e Assistência Técnica Trabalhista em Santa Catarina',
     seoTitle: 'Assistente Técnico Trabalhista e Perícia de Insalubridade',
     seoDesc: 'Assistente técnico em perícias trabalhistas em Itajaí, Florianópolis e SC: insalubridade, periculosidade, EPI, PGR, LTCAT, quesitos e impugnação de laudos.',
     tagline: 'Prova técnica de engenharia para ações de insalubridade e periculosidade, do quesito à impugnação do laudo.',
@@ -520,12 +548,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>${s.seoTitle} | Mestre Engenharia</title>
+<title>${fullTitle(s.seoTitle)}</title>
 <meta name="description" content="${s.seoDesc}">
 <link rel="canonical" href="${SITE}/servicos/${s.slug}.html">
 <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
-<meta property="og:title" content="${s.seoTitle} | Mestre Engenharia">
+<meta property="og:title" content="${fullTitle(s.seoTitle)}">
 <meta property="og:description" content="${s.seoDesc}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}/servicos/${s.slug}.html">
@@ -656,6 +684,21 @@ ${s.catalog ? `
   </div>
 </section>
 
+<section class="section dark" id="como-funciona">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Como funciona</span>
+      <h2>Do primeiro contato à entrega, em quatro etapas.</h2>
+    </div>
+    <div class="steps">
+      ${(s.steps || STEPS).map((st, k) => `<div class="step reveal${k ? ' d' + k : ''}"><div class="n"></div><span class="idx">Etapa 0${k + 1}</span><h3>${st.t}</h3><p>${st.p}</p></div>`).join('\n      ')}
+    </div>
+    <div class="reveal" style="margin-top:40px">
+      <a class="btn btn-gold" href="${waHref}" target="_blank" rel="noopener">Pedir proposta pelo WhatsApp <svg viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></a>
+    </div>
+  </div>
+</section>
+
 ${s.note ? `<section class="section mistbg">
   <div class="wrap" style="max-width:900px">
     <div class="section-head reveal">
@@ -676,7 +719,20 @@ ${s.note ? `<section class="section mistbg">
   </div>
 </section>
 
-<section class="section light" style="padding-top:0">
+<section class="section mistbg" id="atendimento">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Área de atendimento</span>
+      <h2>${s.nav} em Itajaí e nas cidades num raio de 100 km.</h2>
+      <p>Sede em Itajaí e unidade em Florianópolis, com atendimento presencial no litoral e no Vale do Itajaí. O deslocamento é definido na proposta. No restante de Santa Catarina, no Paraná e no Rio Grande do Sul, atendemos sob consulta.</p>
+    </div>
+    <ul class="cities">
+      ${CITIES.map((c, k) => `<li class="reveal${k ? ' d' + k : ''}"><b>${c.t}</b><span>${c.c}</span></li>`).join('\n      ')}
+    </ul>
+  </div>
+</section>
+
+<section class="section light" style="padding-top:72px">
   <div class="wrap">
     <div class="svc-cta reveal">
       <div>

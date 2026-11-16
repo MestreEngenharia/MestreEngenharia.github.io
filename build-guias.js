@@ -184,7 +184,8 @@ module.exports = function (ctx) {
 .guia .cta .btn{text-decoration:none}
 .guia .cta-fim{margin-top:38px}
 .guia .tw{overflow-x:auto;margin:14px 0 20px}
-.guia table{width:100%;border-collapse:collapse;font-size:.98rem;min-width:380px}
+.guia table{width:100%;border-collapse:collapse;font-size:.98rem}
+@media(max-width:560px){.guia table{font-size:.82rem}.guia th,.guia td{padding:8px 7px;line-height:1.4}.guia th{font-size:.6rem;letter-spacing:.03em}}
 .guia th,.guia td{border:1px solid rgba(6,37,61,.16);padding:10px 12px;text-align:left;line-height:1.5}
 .guia th{background:#06253D;color:#fff;font-family:'Montserrat',sans-serif;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
 .guia td:last-child{font-weight:700;white-space:nowrap}

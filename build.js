@@ -50,7 +50,7 @@ const SERVICES = [
     title: 'Avaliação de Imóveis Urbanos e Rurais',
     h1: 'Avaliação de Imóveis Urbanos e Rurais em Itajaí e SC',
     seoTitle: 'Avaliação de Imóveis em Itajaí: Laudo NBR 14653 com ART',
-    seoDesc: 'Laudo de avaliação de imóveis em Itajaí e região, conforme a NBR 14653, aceito por bancos, juízes e cartórios. A partir de R$ 1.900. Proposta em um dia útil.',
+    seoDesc: 'Laudo de avaliação de imóveis em Itajaí e região pela NBR 14653, aceito por bancos, juízes e cartórios. A partir de R$ 1.900. Proposta em um dia útil.',
     tagline: 'O valor justo e fundamentado do seu imóvel, com laudo conforme a NBR 14653. Aceito por bancos, juízos e órgãos públicos.',
     img: '../assets/img/fotos/1560518883-ce09059eeffa-w1600.webp',
     imgMobile: '../assets/img/fotos/1560518883-ce09059eeffa-w900.webp',
@@ -188,7 +188,7 @@ const SERVICES = [
     title: 'Regularização de Imóveis e Regularização Fundiária',
     h1: 'Regularização de Imóveis em Itajaí e Região: Habite-se, Averbação e Usucapião',
     seoTitle: 'Regularização de Imóveis em Itajaí: Habite-se e Usucapião',
-    seoDesc: 'Regularização de imóveis em Itajaí e região: Habite-se, averbação de construção, retificação de área, usucapião em cartório e REURB. Proposta pelo WhatsApp.',
+    seoDesc: 'Regularização de imóveis em Itajaí e região: Habite-se, averbação de construção, retificação de área, usucapião em cartório e REURB. Peça a proposta.',
     tagline: 'Transformamos a sua propriedade em um ativo legalmente reconhecido, do alvará ao registro em cartório.',
     img: '../assets/img/fotos/1454165804606-c3d57bc86b40-w1600.webp',
     imgMobile: '../assets/img/fotos/1454165804606-c3d57bc86b40-w900.webp',
@@ -1091,7 +1091,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section-head reveal">
       <span class="kicker">Processo conduzido de ponta a ponta</span>
       <h2>Você não precisa navegar no e-CAC.</h2>
-      <p>O acesso da nossa equipe aos sistemas da obra é feito por procuração eletrônica, o mecanismo oficial da Receita Federal: você assina dentro do próprio e-CAC, sem compartilhar senha, com escopo limitado aos serviços da obra e revogável a qualquer momento. A partir daí, CNO, SERO e DCTFWeb ficam por nossa conta, e você recebe a orientação exata de quais documentos servem como prova.</p>
+      <p>O acesso da nossa equipe aos sistemas da obra é feito por procuração eletrônica, o mecanismo oficial da Receita Federal: você assina dentro do próprio e-CAC, sem compartilhar senha, com escopo limitado aos serviços da obra e revogável a qualquer momento. A partir daí, CNO, SERO e DCTFWeb ficam com a nossa equipe, e você recebe a orientação exata de quais documentos servem como prova.</p>
     </div>
     <div class="reveal"><a class="btn btn-gold" href="${msgItem('começar a regularização da minha obra pela procuração eletrônica')}" target="_blank" rel="noopener">Falar com um especialista <svg viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></a></div>
   </div>

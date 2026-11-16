@@ -259,7 +259,7 @@ module.exports = [
   {
     slug: "quadros-da-nbr-12721-incorporacao",
     title: "Quadros da NBR 12721: o que são, quadro de áreas, fração ideal e como preencher para o registro da incorporação",
-    seoTitle: "Quadros da NBR 12721: Quadro de Áreas e Memorial de Incorporação",
+    seoTitle: "Quadros da NBR 12721: Quadro de Áreas e Fração Ideal",
     desc: "Quadros da NBR 12721: quadro de áreas, fração ideal e custos para o registro da incorporação (Lei 4.591/64). O que cada quadro contém e quem assina.",
     resumo: "Os quadros da NBR 12721 são as planilhas técnicas que acompanham o memorial de incorporação no registro de imóveis (Lei 4.591/64). Eles calculam as áreas de cada unidade, a fração ideal do terreno e o custo estimado da construção com base no CUB, e são assinados por engenheiro ou arquiteto, com ART ou RRT.",
     crumb: "Quadros da NBR 12.721",

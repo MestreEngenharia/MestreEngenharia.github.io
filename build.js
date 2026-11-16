@@ -881,14 +881,17 @@ const PILAR_FAQ = [
   { q: 'Minha obra tem mais de 5 anos. Ainda preciso pagar INSS?', a: 'Muitas vezes não. O INSS de obra caduca: o direito de a Receita cobrar se extingue em 5 anos (CTN, art. 173). Se a obra foi concluída em período decadente e isso for comprovado com os documentos aceitos pela IN RFB 2.021/2021 (art. 42), o débito pode ser total ou parcialmente extinto. Atenção: a decadência dispensa o pagamento, mas não dispensa a aferição no SERO nem a certidão para averbar. A CND de obra antiga sai com a declaração zerada.' },
   { q: 'Recebi um Aviso de Regularização de Obra (ARO). O que eu faço?', a: 'Não abra o SERO nem clique em nada antes de uma análise técnica. O prazo do aviso corre mesmo que a carta chegue atrasada, e a transmissão da DCTFWeb é confissão de dívida. Primeiro se analisam decadência, créditos e enquadramento. Só depois se conclui a aferição, com o valor certo.' },
   { q: 'O que é o SERO?', a: 'É o Serviço Eletrônico para Aferição de Obras, criado pela IN RFB 2.021/2021 em substituição à antiga DISO. É o sistema onde a obra é aferida, ou seja, onde se calculam as contribuições devidas sobre a mão de obra da construção, com base nas informações do CNO e nos créditos vinculados.' },
-  { q: 'O que é o CNO e qual o prazo para cadastrar a obra?', a: 'O CNO (Cadastro Nacional de Obras) é o banco de dados da Receita Federal que identifica cada obra de construção civil. A inscrição deve ser feita em até 30 dias do início das atividades (IN RFB 1.845/2018, atualizada pela IN 2.061/2021). Metragem ou datas erradas no CNO geram imposto errado, por isso a correção do cadastro faz parte do nosso trabalho.' },
-  { q: 'O que acontece se eu não regularizar a obra?', a: 'Desde a implantação do SisobraPref, em 2019, as prefeituras informam alvarás e habite-se diretamente à Receita Federal, e os avisos de regularização são disparados em massa desde 2023. Sem regularização não há CND nem averbação, e a cobrança de ofício vem acompanhada de multa que parte de 75% e pode chegar a 225% das contribuições, além de juros.' },
+  { q: 'O que é o CNO e qual o prazo para cadastrar a obra?', a: 'O CNO (Cadastro Nacional de Obras) é o banco de dados da Receita Federal que identifica cada obra de construção civil. A inscrição deve ser feita em até 30 dias do início da obra (IN RFB 2.061/2021, art. 18), e o atraso sujeita o responsável a multa. Metragem ou datas erradas no CNO geram imposto errado, por isso a correção do cadastro faz parte do nosso trabalho.' },
+  { q: 'O que acontece se eu não regularizar a obra?', a: 'Desde a implantação do SisobraPref, em 2019, as prefeituras informam alvarás e habite-se diretamente à Receita Federal, e os avisos de regularização são disparados em massa desde 2023. Sem regularização não há CND nem averbação, e a cobrança de ofício vem acompanhada de multa, que parte de 75% das contribuições (Lei 9.430/1996, art. 44), além de juros.' },
   { q: 'Quanto custa o serviço?', a: 'Depende da complexidade: área e destinação da obra, período de execução, documentação existente e necessidade de produção de prova em campo. Você recebe uma proposta fechada, com valor e prazo, antes de qualquer trabalho. O orçamento é sem compromisso de contratação.' },
   { q: 'Meu contador não resolve isso sozinho?', a: 'Ele resolve bem a parte fiscal. Mas quando o caso depende de provar data de execução, área construída ou estágio da obra, a prova exige peça técnica com ART, como laudo e planta aerofotogramétrica. Isso só engenheiro ou arquiteto assina. Contador e advogado não emitem ART.' },
   { q: 'É seguro assinar a procuração eletrônica? Vou ter que dar minha senha?', a: 'Não. Você nunca compartilha a sua senha. A procuração eletrônica é assinada por você dentro do próprio e-CAC, vale somente para os serviços da obra (CNO, SERO e DCTFWeb) e pode ser revogada por você a qualquer momento, com um clique. É o mecanismo oficial da Receita Federal para representação.' },
   { q: 'O que é o fator social de 40% na aferição no SERO?', a: 'É a redução da remuneração presumida para obra de pessoa física (art. 26 da IN RFB 2.021/2021), conforme a área total: até 100 m² a Receita considera 20% da remuneração presumida; de 100 a 200 m², 40%; de 200 a 300 m², 55%; de 300 a 400 m², 70%; acima de 400 m², 90%. A tabela completa está nesta página.' },
   { q: 'Qual é a alíquota do INSS de obra (36,8%)?', a: 'No exemplo do Manual do SERO, sobre a remuneração aferida incidem 20% de contribuição patronal, 8% dos segurados, 5,8% de outras entidades e fundos e 3% de GILRAT, total usual de 36,8%. Empresas no Simples Nacional e com desoneração têm códigos e alíquotas diferentes.' },
   { q: 'Como tirar a CND de obra na Receita Federal?', a: 'Inscrever ou atualizar a obra no CNO, fazer a aferição no SERO, transmitir a DCTFWeb Aferição de Obras, pagar ou parcelar o débito (ou comprovar débito zero) e emitir a certidão no e-CAC. Conduzimos todas as etapas por procuração eletrônica, com a prova técnica assinada por engenheiro.' },
+  { q: 'Posso parcelar o INSS de obra?', a: 'Sim. O débito apurado na aferição pode ser parcelado em até 60 vezes, com as parcelas corrigidas pela Selic. Com o parcelamento em dia, a Receita emite a CPEND (certidão positiva com efeitos de negativa), que o cartório aceita para a averbação.' },
+  { q: 'Qual a validade da CND de obra?', a: 'A certidão vale 180 dias e indica a categoria, a destinação e a área aferida da obra (IN RFB 2.021/2021, arts. 43 a 45). O ideal é levar ao cartório logo depois da emissão.' },
+  { q: 'Construí a minha própria casa. Preciso de CND?', a: 'Sim. A pessoa física dona da obra é responsável pelo INSS da construção e precisa da certidão para averbar a casa na matrícula. A exceção é a casa popular de até 70 m², para uso próprio, de quem não tem outro imóvel e não usou mão de obra remunerada, que dispensa a contribuição e a CND, mediante declaração ao cartório (IN RFB 2.021/2021, arts. 34 e 43).' },
   { q: 'Vocês atendem fora de Santa Catarina?', a: 'Sim. A legislação é federal e os sistemas (CNO, SERO, DCTFWeb) são todos eletrônicos. Atendemos SC, PR e RS com equipe de campo própria e o restante do país de forma remota. Quando o caso exige levantamento no local, temos drone e topografia próprios.' }
 ];
 
@@ -917,13 +920,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
-<title>CND de Obra e INSS de Obra ${new Date().getFullYear()}: Regularização no SERO da Receita Federal</title>
-<meta name="description" content="Como regularizar o INSS de obra e tirar a CND de obra na Receita Federal: aferição no SERO, área aferida, fator social, alíquota de 36,8%, decadência e CNO. Proposta com valor e prazo.">
+<title>CND de Obra e INSS de Obra ${new Date().getFullYear()}: Como Regularizar no SERO</title>
+<meta name="description" content="Regularize o INSS da obra e tire a CND na Receita Federal: aferição no SERO, fator social, decadência e CNO, com engenheiro e ART. Proposta pelo WhatsApp.">
 <link rel="canonical" href="${SITE}/inss-de-obra-cnd/">
 <link rel="icon" type="image/x-icon" href="../assets/img/favicon.ico">
 <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
-<meta property="og:title" content="CND de Obra e INSS de Obra: Regularização no SERO da Receita Federal em SC">
-<meta property="og:description" content="Como regularizar o INSS de obra e tirar a CND de obra na Receita Federal: aferição no SERO, área aferida, fator social, alíquota de 36,8%, decadência e CNO. Proposta com valor e prazo.">
+<meta property="og:title" content="CND de Obra e INSS de Obra: Como Regularizar no SERO da Receita Federal">
+<meta property="og:description" content="Regularize o INSS da obra e tire a CND na Receita Federal: aferição no SERO, fator social, decadência e CNO, com engenheiro e ART. Proposta pelo WhatsApp.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="${SITE}/inss-de-obra-cnd/">
 <meta property="og:image" content="${SITE}/assets/img/logo-central-branco-dourado.png">
@@ -1020,6 +1023,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <p>Da inscrição no CNO à certidão que o cartório exige para averbar: conduzimos a aferição da sua obra no SERO de ponta a ponta, com a prova técnica que só a engenharia assina.</p>
     <div class="hero-ctas">
       <a class="btn btn-gold" href="${waAnalise}" target="_blank" rel="noopener">Solicitar análise da minha obra <svg viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></a>
+      <a class="btn btn-ghost" href="#alavancas">Como reduzir o valor</a>
+    </div>
+  </div>
+</section>
+
+<section class="section light dir">
+  <div class="wrap">
+    <div class="dir-grid">
+      <div class="dir-answer reveal">
+        <span class="kicker">Em resumo</span>
+        <p>Regularizamos o INSS de obra na Receita Federal e emitimos a CND que o cartório exige para averbar a construção. Cuidamos do cadastro no CNO, da aferição no SERO, da DCTFWeb e da certidão, por procuração eletrônica, para pessoa física, construtora e incorporadora. Antes de transmitir, analisamos decadência, créditos e enquadramento, porque a declaração é confissão de dívida. Sede em Itajaí/SC e atendimento remoto em todo o Brasil.</p>
+        <a class="btn btn-navy" href="${waAnalise}" target="_blank" rel="noopener">Pedir a análise pelo WhatsApp <svg viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></a>
+      </div>
+      <div class="dir-deliver reveal d1">
+        <span class="kicker">O que você recebe</span>
+        <ul>
+          <li>${I('check')}<span>Diagnóstico da obra: responsável, áreas, datas, declarações e possibilidade de decadência</span></li>
+          <li>${I('check')}<span>CNO inscrito ou corrigido, com alvará e habite-se vinculados quando for o caso</span></li>
+          <li>${I('check')}<span>Memória de cálculo da aferição validada com você antes da transmissão</span></li>
+          <li>${I('check')}<span>DCTFWeb Aferição de Obras transmitida, com a guia (DARF) ou o parcelamento</span></li>
+          <li>${I('check')}<span>CND ou CPEND da obra, pronta para a averbação no cartório</span></li>
+          <li>${I('check')}<span>Prova técnica com ART quando o caso exige: laudo, planta aerofotogramétrica ou levantamento</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -1055,6 +1082,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <div class="scn reveal d1">${I('shield')}<div><b>A obra é antiga e nunca foi cadastrada</b><span>Construções de 2000, 2010, 2015. É onde mora a maior chance de extinguir o débito pela decadência.</span></div></div>
       <div class="scn reveal">${I('chart')}<div><b>A obra ainda vai começar</b><span>A hora mais barata de resolver. Decisões de projeto, metragem e forma de contratação mudam o imposto antes da primeira parede.</span></div></div>
     </div>
+    <div class="reveal" style="margin-top:34px"><a class="btn btn-gold" href="${msgItem('ajuda com o INSS da minha obra. Minha situação: ___')}" target="_blank" rel="noopener">Contar a minha situação pelo WhatsApp <svg viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></a></div>
   </div>
 </section>
 
@@ -1086,6 +1114,38 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </section>
 
+<section class="section light dir" id="documentos" style="padding-bottom:90px">
+  <div class="wrap">
+    <div class="dir-grid">
+      <div class="dir-deliver reveal">
+        <span class="kicker">Para começar</span>
+        <h3 style="font-size:1.3rem;color:var(--deep);margin:6px 0 4px">Envie o que tiver. A análise mostra o caminho.</h3>
+        <ul>
+          <li>${I('check')}<span>Matrícula do imóvel</span></li>
+          <li>${I('check')}<span>Alvará e projeto aprovado, ou a metragem construída</span></li>
+          <li>${I('check')}<span>Habite-se, se já existir</span></li>
+          <li>${I('check')}<span>Datas de início e de fim da obra</span></li>
+          <li>${I('check')}<span>Notas fiscais de concreto usinado e de pré-moldados</span></li>
+          <li>${I('check')}<span>Comprovantes de INSS já recolhido para a obra (eSocial, GFIP ou GPS)</span></li>
+          <li>${I('check')}<span>Para obra antiga: IPTU, contas de luz ou água e fotos da época</span></li>
+        </ul>
+        <a class="btn btn-navy" style="margin-top:20px" href="${msgItem('uma análise do INSS da minha obra. Vou enviar os documentos que tenho')}" target="_blank" rel="noopener">Enviar pelo WhatsApp <svg viewBox="0 0 24 24"><path d="M8.6 16.6 13.2 12 8.6 7.4 10 6l6 6-6 6z"/></svg></a>
+      </div>
+      <div class="dir-deliver reveal d1">
+        <span class="kicker">Quando não há INSS a pagar</span>
+        <h3 style="font-size:1.3rem;color:var(--deep);margin:6px 0 4px">Quatro situações previstas na norma.</h3>
+        <ul>
+          <li>${I('check')}<span><b>Obra totalmente decadente:</b> início e fim comprovados há mais de 5 anos. A aferição sai zerada, mas continua obrigatória para a CND.</span></li>
+          <li>${I('check')}<span><b>Casa popular de pessoa física:</b> residencial unifamiliar de até 70 m², para uso próprio, de quem não tem outro imóvel e não usou mão de obra remunerada (IN RFB 2.021/2021, art. 34).</span></li>
+          <li>${I('check')}<span><b>Fator de ajuste:</b> pessoa física que declarou a mão de obra durante a obra e atingiu o mínimo previsto no art. 33.</span></li>
+          <li>${I('check')}<span><b>Mutirão e trabalho voluntário</b> em obra de entidade sem fins lucrativos, nas condições do art. 34.</span></li>
+        </ul>
+        <p style="margin-top:14px;font-size:.92rem;color:var(--ink-2)">Cada hipótese tem requisitos e prova própria. Descumprida uma condição, a contribuição volta a ser devida por inteiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section fosso">
   <div class="wrap">
     <div class="section-head reveal">
@@ -1107,7 +1167,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="section-head reveal">
       <span class="kicker">As quatro alavancas legais</span>
       <h2>Por que o valor da Receita quase nunca é o valor final.</h2>
-      <p>Nenhuma promessa de percentual mágico: o que existe são mecanismos previstos em norma. Quais se aplicam, e quanto valem, depende do seu caso.</p>
+      <p>Nenhuma promessa de percentual mágico: o que existe são mecanismos previstos em norma. Quais se aplicam, e quanto valem, depende do seu caso. A conta completa, com exemplo, está no guia <a href="../guias/inss-de-obra-como-calcular-e-reduzir/" style="color:var(--gold);font-weight:700">INSS de obra: como calcular e como reduzir</a>.</p>
     </div>
     <div class="alav">
       <article class="reveal"><h3>1 · Decadência</h3><p>O direito de cobrar se extingue em 5 anos. Obra concluída em período decadente, com prova aceita, pode ter o débito parcial ou totalmente extinto. O ônus da prova é do contribuinte, e é aqui que a maioria dos casos se ganha ou se perde.</p><span class="ref">CTN, art. 173 · IN 2.021/2021, arts. 29 e 42</span></article>

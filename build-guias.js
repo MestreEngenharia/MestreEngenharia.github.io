@@ -159,7 +159,7 @@ const GUIAS = [
       { q: 'Quanto custa tirar o Habite-se de um imóvel já construído?', a: 'Depende do município e da situação da obra: taxas da prefeitura, projeto de regularização (as built) com ART quando a construção difere do projeto e, se houver INSS da obra pendente, a CND. Enviamos a proposta da parte técnica com valor e prazo.' }
     ]
   }
-].concat(require('./guias-2.js'), require('./guias-3.js'));
+].concat(require('./guias-2.js'), require('./guias-3.js'), require('./guias-4.js'));
 
 module.exports = function (ctx) {
   const { SERVICES, SITE, fs, path, dir } = ctx;
@@ -183,6 +183,11 @@ module.exports = function (ctx) {
 .guia .resp .btn{padding:12px 20px;font-size:.72rem;text-decoration:none}
 .guia .cta .btn{text-decoration:none}
 .guia .cta-fim{margin-top:38px}
+.guia .tw{overflow-x:auto;margin:14px 0 20px}
+.guia table{width:100%;border-collapse:collapse;font-size:.98rem;min-width:380px}
+.guia th,.guia td{border:1px solid rgba(6,37,61,.16);padding:10px 12px;text-align:left;line-height:1.5}
+.guia th{background:#06253D;color:#fff;font-family:'Montserrat',sans-serif;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase}
+.guia td:last-child{font-weight:700;white-space:nowrap}
 .guia .cta{margin:34px 0 8px;padding:22px;border-radius:12px;background:rgba(201,169,97,.12);border:1px solid rgba(201,169,97,.45)}
 .guia .cta p{margin:0 0 14px}
 .guia .faq{margin-top:34px}

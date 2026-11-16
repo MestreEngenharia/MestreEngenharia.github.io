@@ -14,7 +14,7 @@ const map = {
   'incorporacao': 'servicos/incorporacao.html',
   'regularizacaofundiaria': 'servicos/regularizacao.html',
   'inspeçaopredialeresidencial': 'servicos/vistorias.html',
-  'estudodeviabilidade': 'servicos/ambiental.html',
+  'estudodeviabilidade': 'guias/evte-estudo-de-viabilidade-tecnica-economica/',   // quem chega aqui busca EVTE (GSC nov/2026)
   'laudodeobra': 'servicos/vistorias.html',
 
   // --- rede de seguranca p/ Google Ads e links antigos ---
@@ -62,8 +62,8 @@ const map = {
   'inssdeobra': 'inss-de-obra-cnd/',
   'cnd-de-obra': 'inss-de-obra-cnd/',
   'cnddeobra': 'inss-de-obra-cnd/',
-  'afericao-de-obra': 'inss-de-obra-cnd/',
-  'afericaodeobra': 'inss-de-obra-cnd/',
+  'afericao-de-obra': 'guias/afericao-de-obra-sero/',   // intenção informativa: vai para o guia de aferição
+  'afericaodeobra': 'guias/afericao-de-obra-sero/',
   'sero': 'inss-de-obra-cnd/',
   'cno': 'inss-de-obra-cnd/',
   'regularizacao-de-obra': 'inss-de-obra-cnd/',
@@ -74,11 +74,24 @@ const map = {
   'inss-da-obra': 'inss-de-obra-cnd/',
   'cnd-da-obra': 'inss-de-obra-cnd/',
   'regularizacao-de-obras': 'inss-de-obra-cnd/',
-  'afericao-de-obras': 'inss-de-obra-cnd/',
-  'afericao': 'inss-de-obra-cnd/',
+  'afericao-de-obras': 'guias/afericao-de-obra-sero/',
+  'afericao': 'guias/afericao-de-obra-sero/',
   'dctfweb': 'inss-de-obra-cnd/',
   'aro': 'inss-de-obra-cnd/',
-  'decadencia': 'inss-de-obra-cnd/'
+  'decadencia': 'inss-de-obra-cnd/',
+
+  // --- variantes que apareciam no Search Console e davam 404 (nov/2026) ---
+  'laudo-de-vtn-valor-da-terra-nua': 'guias/laudo-de-vtn-valor-da-terra-nua/',
+  'guias/laudo-vtn-valor-de-terra-nua': 'guias/laudo-de-vtn-valor-da-terra-nua/',
+  'guias/laudo-de-vtn-valor-de-terra-nua': 'guias/laudo-de-vtn-valor-da-terra-nua/',
+  'guias/laudo-vtn-valor-da-terra-nua': 'guias/laudo-de-vtn-valor-da-terra-nua/',
+  'guias/laudo-de-vtn-valor-v-terra-nua': 'guias/laudo-de-vtn-valor-da-terra-nua/',
+  'guias/quadros-nbr-12721-incorporacao': 'guias/quadros-da-nbr-12721-incorporacao/',
+  'guias/nbr-12721-calculo-de-area': 'guias/quadros-da-nbr-12721-incorporacao/',
+  'guias/usucapião-extrajudicial-parte-tecnica': 'guias/usucapiao-extrajudicial-parte-tecnica/',
+  'cópia-laudo-de-recebimento-e-entrega': 'servicos/vistorias.html',
+  'servicios': '',
+  'servicios/avaliacao.html': 'servicos/avaliacao.html'   // erro de digitação indexado; termina em .html, vira arquivo e não pasta
 };
 
 const tpl = (url) => `<!DOCTYPE html>
@@ -99,9 +112,10 @@ const tpl = (url) => `<!DOCTYPE html>
 let n = 0;
 for (const [oldPath, target] of Object.entries(map)) {
   const url = target ? `${BASE}/${target}` : `${BASE}/`;
-  const dir = path.join(__dirname, oldPath);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, 'index.html'), tpl(url), 'utf8');
+  // caminho antigo terminado em .html vira um arquivo; os demais viram pasta com index.html
+  const file = /\.html$/.test(oldPath) ? path.join(__dirname, oldPath) : path.join(__dirname, oldPath, 'index.html');
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, tpl(url), 'utf8');
   console.log('redirect: /' + oldPath + '  ->  ' + (target || '(home)'));
   n++;
 }

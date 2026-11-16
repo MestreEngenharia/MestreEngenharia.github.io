@@ -117,6 +117,47 @@
    gtag foi retirado em 16/10/2026 porque contava a mesma conversao duas
    vezes. Nao recolocar aqui: a medicao mora no container.              */
 
+/* ---- Origem do clique em WhatsApp (15/11/2026) ----
+   Envia ao Gerenciador de Tags um evento proprio, "clique_whatsapp", com a
+   pagina, a posicao do botao e o servico da mensagem. Ele NAO dispara
+   conversao sozinho (o container continua contando pelo clique no link);
+   serve para o container e o Analytics saberem de qual pagina e de qual
+   botao veio cada conversa. Variaveis: wa_pagina, wa_posicao, wa_servico. */
+(function () {
+  var posicao = function (a) {
+    if (a.closest('.wa-float')) return 'flutuante';
+    if (a.closest('.m-cta')) return 'barra_celular';
+    if (a.closest('header')) return 'cabecalho';
+    if (a.closest('footer')) return 'rodape';
+    if (a.closest('.hero, .svc-hero')) return 'topo';
+    if (a.closest('.resp')) return 'resposta_direta';
+    if (a.closest('.cta-fim')) return 'fim_do_guia';
+    if (a.closest('.svc-cta, .cta')) return 'cta_final';
+    if (a.closest('#como-funciona')) return 'como_funciona';
+    if (a.closest('.dir-answer')) return 'em_resumo';
+    if (a.classList.contains('inc') || a.closest('.cat-group, .amb-item')) return 'card_servico';
+    return 'conteudo';
+  };
+  var servico = function (href) {
+    try {
+      var t = decodeURIComponent((href.split('text=')[1] || '').replace(/\+/g, ' '));
+      var m = t.match(/preciso de (.+?)\.( |$)/) || t.match(/gostaria de (.+?)\.( |$)/);
+      return m ? m[1].replace(/"/g, '').slice(0, 80) : '';
+    } catch (e) { return ''; }
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    if (!a) return;
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({
+      event: 'clique_whatsapp',
+      wa_pagina: location.pathname,
+      wa_posicao: posicao(a),
+      wa_servico: servico(a.getAttribute('href') || '')
+    });
+  }, true);
+})();
+
 /* Âncoras internas: rolagem robusta com compensação do cabeçalho fixo e
    fallback instantâneo quando a rolagem suave não acontece (aba em segundo
    plano, economia de energia, navegadores antigos). */

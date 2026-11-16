@@ -360,9 +360,11 @@ module.exports = function (ctx) {
   /* sitemap e llms.txt */
   const sm = path.join(dir, 'sitemap.xml');
   let xml = fs.readFileSync(sm, 'utf8');
+  // o índice /guias/ leva a data do guia alterado por último
+  const ultimaData = GUIAS.map(x => x.modified || x.published || '2026-09-06').sort().pop();
   const entries = ['guias/', ...GUIAS.map(g => `guias/${g.slug}/`)]
     .filter(p => !xml.includes(`${SITE}/${p}</loc>`))
-    .map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${(GUIAS.find(x => p === 'guias/' + x.slug + '/') || {}).modified || (GUIAS.find(x => p === 'guias/' + x.slug + '/') || {}).published || '2026-09-06'}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('\n');
+    .map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${p === 'guias/' ? ultimaData : (GUIAS.find(x => p === 'guias/' + x.slug + '/') || {}).modified || (GUIAS.find(x => p === 'guias/' + x.slug + '/') || {}).published || '2026-09-06'}</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>`).join('\n');
   if (entries) fs.writeFileSync(sm, xml.replace('</urlset>', entries + '\n</urlset>'), 'utf8');
 
   const lp = path.join(dir, 'llms.txt');

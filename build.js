@@ -755,7 +755,7 @@ ${s.note ? `<section class="section mistbg">
     <div class="f-grid">
       <div>
         <a class="brand" href="../index.html">
-          <img src="../assets/img/logo-lateral-branco.png" alt="Mestre Engenharia Avaliações e Perícias" width="412" height="100">
+          <img src="../assets/img/logo-lateral-branco.png" alt="Mestre Engenharia Avaliações e Perícias" width="412" height="100" loading="lazy" decoding="async">
         </a>
         <p style="margin-top:18px;max-width:320px">Engenharia com propósito, precisão e resultado. Avaliações, perícias e laudos técnicos em engenharia civil, agronomia e meio ambiente.</p>
       </div>
@@ -836,9 +836,9 @@ function pilarSchema() {
         name: 'Mestre Engenharia Avaliações e Perícias',
         description: 'Engenharia especializada em regularização de obras na Receita Federal: INSS de obra, aferição no SERO, CNO, DCTFWeb e emissão de CND para averbação.',
         url: `${SITE}/inss-de-obra-cnd/`,
-        telephone: '+55-47-99155-0224',
+        telephone: '+55-47-3083-9548',
         email: 'contato@mestreengenharia.com',
-        address: { '@type': 'PostalAddress', streetAddress: 'Rua João Bauer, 498, Sala 810', addressLocality: 'Itajaí', addressRegion: 'SC', postalCode: '88301-500', addressCountry: 'BR' },
+        address: { '@type': 'PostalAddress', streetAddress: 'Rua João Bauer, 498, Sala 810, Ed. Mirante do Porto, Centro', addressLocality: 'Itajaí', addressRegion: 'SC', postalCode: '88301-500', addressCountry: 'BR' },
         areaServed: [{ '@type': 'State', name: 'Santa Catarina' }, { '@type': 'State', name: 'Paraná' }, { '@type': 'State', name: 'Rio Grande do Sul' }, { '@type': 'Country', name: 'Brasil' }]
       },
       {
@@ -1208,7 +1208,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="f-grid">
       <div>
         <a class="brand" href="../index.html">
-          <img src="../assets/img/logo-lateral-branco.png" alt="Mestre Engenharia Avaliações e Perícias" width="412" height="100">
+          <img src="../assets/img/logo-lateral-branco.png" alt="Mestre Engenharia Avaliações e Perícias" width="412" height="100" loading="lazy" decoding="async">
         </a>
         <p style="margin-top:18px;max-width:320px">Engenharia com propósito, precisão e resultado. Avaliações, perícias e laudos técnicos em engenharia civil, agronomia e meio ambiente.</p>
       </div>

@@ -145,17 +145,244 @@
       return m ? m[1].replace(/"/g, '').slice(0, 80) : '';
     } catch (e) { return ''; }
   };
+  /* Desde 10/12/2026 o link original fica em data-wa-href (ver o bloco
+     "Confirmacao antes do WhatsApp"). O botao de confirmar da janela fica de
+     fora para nao contar o mesmo clique duas vezes. */
   document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
-    if (!a) return;
+    var a = e.target.closest && e.target.closest('a[data-wa-href], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+    if (!a || a.closest('.wa-modal')) return;
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({
       event: 'clique_whatsapp',
       wa_pagina: location.pathname,
       wa_posicao: posicao(a),
-      wa_servico: servico(a.getAttribute('href') || '')
+      wa_servico: servico(a.getAttribute('data-wa-href') || a.getAttribute('href') || '')
     });
   }, true);
+  window.__waPosicao = posicao;
+})();
+
+/* ---- Confirmacao antes do WhatsApp (10/12/2026) ----
+   Problema: o Google Ads contava como conversao qualquer toque num link de
+   WhatsApp (gatilho do GTM-NV4L64Q: clique em link cuja URL contem wa.me), e
+   toques acidentais viravam leads falsos.
+   Como funciona agora:
+   1) Ao carregar, cada link de wa.me ou api.whatsapp.com guarda o endereco
+      em data-wa-href e passa a apontar para "#whatsapp". Sem JavaScript o
+      link original continua funcionando como antes.
+   2) O toque abre uma janela com duas perguntas (servico e estado). O
+      evento clique_whatsapp continua sendo enviado no primeiro toque, mas
+      sem wa.me na URL clicada, entao a conversao NAO dispara aqui.
+   3) Respondidas as duas, o botao "Abrir conversa no WhatsApp" ganha o href
+      de wa.me (mesmo numero, mesma mensagem + " Servico: X. Local: Y.").
+      Esse e o unico link wa.me clicavel: a conversao do Google Ads passa a
+      disparar so nele, sem mudar nada no GTM. Evento: whatsapp_confirmado.
+   4) "Outro estado" mostra um aviso e abre o WhatsApp por JavaScript, num
+      <button> sem href: o contato chega, mas nao conta como conversao.
+      Evento: whatsapp_fora_area.
+   5) Fechar pela seta "Voltar", pela tecla Esc ou tocando fora envia
+      whatsapp_desistiu (parametro como_fechou).
+   A janela so abre com o toque do visitante e nao coleta dado pessoal. */
+(function () {
+  var SEL = 'a[href*="wa.me"], a[href*="api.whatsapp.com"]';
+  var SERVICOS = [
+    { id: 'avaliacao', rotulo: 'Avaliação de imóveis', re: /avalia|\bvtn\b|terra nua|14653|valor de mercado/i },
+    { id: 'pericia', rotulo: 'Perícia judicial ou assistência técnica', re: /per[ií]cia|perito|assistente t[eé]cnico|quesito|impugna/i },
+    { id: 'topografia', rotulo: 'Topografia e drone', re: /topogra|georrefer|drone|levantamento|aerofoto/i },
+    { id: 'regularizacao', rotulo: 'Regularização de imóveis', re: /regulariza|habite|usucapi|averba|alvar[aá]|adjudica|reurb|retifica/i },
+    { id: 'vistorias', rotulo: 'Vistoria ou inspeção predial', re: /vistoria|inspe[cç]|patolog|infiltra|entrega de chaves/i },
+    { id: 'incorporacao', rotulo: 'Incorporação e viabilidade', re: /incorpora|viabilidade|\bevte\b|12721|12\.721/i },
+    { id: 'ambiental', rotulo: 'Laudos e estudos ambientais', re: /ambient|licen[cç]a|licenciamento|hidrol|res[ií]duo|pgrs|solo|passivo|\bapp\b|\bcar\b|outorga|drenagem|efluente|vegeta/i },
+    { id: 'trabalhista', rotulo: 'Perícia trabalhista e segurança do trabalho', re: /insalubridade|periculosidade|trabalhist|seguran[cç]a do trabalho/i },
+    { id: 'inss', rotulo: 'INSS de obra e CND', re: /\binss\b|\bcnd\b|aferi[cç][aã]o|\bsero\b|dctfweb/i },
+    { id: 'outro', rotulo: 'Outro serviço de engenharia', re: null }
+  ];
+  /* Ordem de teste no texto da mensagem: o mais especifico primeiro. */
+  var ORDEM = ['inss', 'trabalhista', 'ambiental', 'incorporacao', 'topografia', 'vistorias', 'regularizacao', 'pericia', 'avaliacao'];
+  var PAGINAS = [
+    [/servicos\/avaliacao/, 'avaliacao'], [/servicos\/pericia/, 'pericia'], [/servicos\/topografia/, 'topografia'],
+    [/servicos\/regularizacao/, 'regularizacao'], [/servicos\/vistorias/, 'vistorias'], [/servicos\/incorporacao/, 'incorporacao'],
+    [/servicos\/ambiental/, 'ambiental'], [/servicos\/trabalhista/, 'trabalhista'], [/inss-de-obra-cnd/, 'inss'],
+    [/guias\/(inss|afericao|valor-da-cnd)/, 'inss'], [/guias\/(habite-se|usucapiao|adjudicacao)/, 'regularizacao'],
+    [/guias\/vistoria/, 'vistorias'], [/guias\/(nbr-14653|laudo-de-vtn)/, 'avaliacao'], [/guias\/(evte|quadros-da-nbr-12721)/, 'incorporacao'],
+    [/guias\/(licenciamento|nova-lei-geral|pgrs|analise-de-solo)/, 'ambiental'], [/guias\/(adicional|valor-do-adicional)/, 'trabalhista']
+  ];
+  var ESTADOS = [
+    { id: 'SC', rotulo: 'Santa Catarina' }, { id: 'PR', rotulo: 'Paraná' },
+    { id: 'RS', rotulo: 'Rio Grande do Sul' }, { id: 'outro', rotulo: 'Outro estado' }
+  ];
+
+  var porId = function (id) { for (var i = 0; i < SERVICOS.length; i++) if (SERVICOS[i].id === id) return SERVICOS[i]; return null; };
+  var push = function (o) { window.dataLayer = window.dataLayer || []; window.dataLayer.push(o); };
+  var textoDe = function (href) {
+    try { return new URL(href, location.href).searchParams.get('text') || ''; } catch (e) { return ''; }
+  };
+  var servicoSugerido = function (href) {
+    var p = location.pathname;
+    for (var i = 0; i < PAGINAS.length; i++) if (PAGINAS[i][0].test(p)) return PAGINAS[i][1];
+    var t = textoDe(href);
+    for (var j = 0; j < ORDEM.length; j++) if (porId(ORDEM[j]).re.test(t)) return ORDEM[j];
+    return '';
+  };
+  var montarLink = function (href, sufixo) {
+    try {
+      var u = new URL(href, location.href);
+      var base = u.searchParams.get('text') || 'Olá, vim pelo site da Mestre Engenharia.';
+      var num = (u.pathname.match(/\d{10,}/) || [])[0] || u.searchParams.get('phone') || '';
+      return 'https://wa.me/' + num + '?text=' + encodeURIComponent(base + sufixo);
+    } catch (e) { return href; }
+  };
+
+  /* 1) Interceptar os links: guarda o original e troca o href. */
+  var links = Array.prototype.slice.call(document.querySelectorAll(SEL));
+  if (!links.length) return;
+  links.forEach(function (a) {
+    a.setAttribute('data-wa-href', a.getAttribute('href'));
+    if (a.hasAttribute('target')) { a.setAttribute('data-wa-target', a.getAttribute('target')); a.removeAttribute('target'); }
+    a.setAttribute('href', '#whatsapp');
+    a.setAttribute('aria-haspopup', 'dialog');
+  });
+
+  /* 2) Janela de confirmacao (criada uma vez). */
+  var chip = function (grupo, item) {
+    return '<button type="button" class="wa-opt" data-grupo="' + grupo + '" data-valor="' + item.id + '" aria-pressed="false">' + item.rotulo + '</button>';
+  };
+  var m = document.createElement('div');
+  m.className = 'wa-modal';
+  m.hidden = true;
+  m.innerHTML =
+    '<div class="wa-box" role="dialog" aria-modal="true" aria-labelledby="wa-tit" aria-describedby="wa-sub">' +
+      '<h2 id="wa-tit">Antes de abrir o WhatsApp</h2>' +
+      '<p id="wa-sub" class="wa-sub">Duas respostas rápidas para o engenheiro certo já te atender.</p>' +
+      '<p class="wa-q" id="wa-q1">Qual serviço você precisa?</p>' +
+      '<div class="wa-opts" role="group" aria-labelledby="wa-q1">' + SERVICOS.map(function (s) { return chip('servico', s); }).join('') + '</div>' +
+      '<p class="wa-q" id="wa-q2">Onde fica o imóvel, a obra ou a empresa?</p>' +
+      '<div class="wa-opts wa-opts-uf" role="group" aria-labelledby="wa-q2">' + ESTADOS.map(function (s) { return chip('estado', s); }).join('') + '</div>' +
+      '<p class="wa-fora" hidden>Atendemos imóveis e obras em Santa Catarina, Paraná e Rio Grande do Sul. Se o seu caso for em outro estado, fale com a gente para vermos se é possível.</p>' +
+      '<p class="wa-aviso">Somos engenharia: fazemos laudos, perícias e estudos técnicos. Não intermediamos compra, venda ou aluguel de imóveis.</p>' +
+      '<p class="wa-falta" role="alert" hidden>Responda as duas perguntas para continuar.</p>' +
+      '<div class="wa-acoes">' +
+        '<a class="btn btn-gold wa-ok" role="button" aria-disabled="true" tabindex="0">Abrir conversa no WhatsApp</a>' +
+        '<button type="button" class="btn btn-gold wa-ok-fora" hidden>Abrir conversa no WhatsApp</button>' +
+        '<button type="button" class="btn btn-line wa-voltar">Voltar</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(m);
+
+  var box = m.querySelector('.wa-box');
+  var ok = m.querySelector('.wa-ok');
+  var okFora = m.querySelector('.wa-ok-fora');
+  var fora = m.querySelector('.wa-fora');
+  var falta = m.querySelector('.wa-falta');
+  var estado = { origem: null, href: '', alvo: '_blank', servico: '', uf: '' };
+
+  var marcar = function (grupo, valor) {
+    m.querySelectorAll('.wa-opt[data-grupo="' + grupo + '"]').forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-valor') === valor ? 'true' : 'false');
+    });
+    if (grupo === 'servico') estado.servico = valor; else estado.uf = valor;
+    atualizar();
+  };
+  var sufixo = function () {
+    var sv = porId(estado.servico), ufs = ESTADOS.filter(function (x) { return x.id === estado.uf; });
+    if (!sv || !ufs.length) return '';
+    var s = sv.rotulo;
+    var uf = estado.uf === 'outro' ? 'outro estado' : ufs[0].rotulo;
+    return ' Serviço: ' + s + '. Local: ' + uf + '.';
+  };
+  var atualizar = function () {
+    var pronto = !!(estado.servico && estado.uf);
+    var foraArea = estado.uf === 'outro';
+    fora.hidden = !foraArea;
+    if (pronto) falta.hidden = true;
+    ok.hidden = foraArea;
+    okFora.hidden = !foraArea;
+    if (pronto && !foraArea) {
+      ok.setAttribute('href', montarLink(estado.href, sufixo()));
+      ok.setAttribute('target', estado.alvo);
+      ok.setAttribute('rel', 'noopener');
+      ok.removeAttribute('aria-disabled');
+      ok.removeAttribute('role');
+      ok.removeAttribute('tabindex');
+    } else {
+      ok.removeAttribute('href');
+      ok.removeAttribute('target');
+      ok.setAttribute('aria-disabled', 'true');
+      ok.setAttribute('role', 'button');
+      ok.setAttribute('tabindex', '0');
+    }
+  };
+  var base = function () {
+    return { pagina: location.pathname, posicao: window.__waPosicao ? window.__waPosicao(estado.origem) : '', servico_escolhido: estado.servico ? porId(estado.servico).rotulo : '' };
+  };
+  var focaveis = function () {
+    return Array.prototype.filter.call(box.querySelectorAll('button, a[href], a[tabindex]'), function (el) { return !el.hidden && el.offsetParent !== null; });
+  };
+  var abrir = function (a) {
+    estado.origem = a;
+    estado.href = a.getAttribute('data-wa-href');
+    estado.alvo = a.getAttribute('data-wa-target') || '_self';
+    estado.servico = ''; estado.uf = '';
+    m.querySelectorAll('.wa-opt').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    falta.hidden = true;
+    var sug = servicoSugerido(estado.href);
+    if (sug) marcar('servico', sug); else atualizar();
+    m.hidden = false;
+    box.scrollTop = 0;
+    document.documentElement.classList.add('wa-aberto');
+    var primeiro = m.querySelector('.wa-opt[aria-pressed="true"]') ? m.querySelector('.wa-opt[data-grupo="estado"]') : m.querySelector('.wa-opt');
+    setTimeout(function () { try { primeiro.focus({ preventScroll: true }); } catch (e) { primeiro.focus(); } }, 30);
+  };
+  var fechar = function (como) {
+    if (m.hidden) return;
+    m.hidden = true;
+    document.documentElement.classList.remove('wa-aberto');
+    if (como) { var o = base(); o.event = 'whatsapp_desistiu'; o.como_fechou = como; push(o); }
+    if (estado.origem && estado.origem.focus) estado.origem.focus();
+  };
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[data-wa-href]');
+    if (!a || a.closest('.wa-modal')) return;
+    e.preventDefault();
+    abrir(a);
+  });
+  m.addEventListener('click', function (e) {
+    if (e.target === m) { fechar('fora'); return; }
+    var opt = e.target.closest('.wa-opt');
+    if (opt) { marcar(opt.getAttribute('data-grupo'), opt.getAttribute('data-valor')); return; }
+    if (e.target.closest('.wa-voltar')) { fechar('voltar'); return; }
+    if (e.target.closest('.wa-ok')) {
+      if (!ok.getAttribute('href')) {
+        e.preventDefault();
+        falta.hidden = false;
+        var q = !estado.servico ? m.querySelector('.wa-opt[data-grupo="servico"]') : m.querySelector('.wa-opt[data-grupo="estado"]');
+        q.focus();
+        return;
+      }
+      var o = base(); o.event = 'whatsapp_confirmado'; o.estado = ESTADOS.filter(function (x) { return x.id === estado.uf; })[0].rotulo; push(o);
+      setTimeout(function () { fechar(''); }, 0);
+      return;
+    }
+    if (e.target.closest('.wa-ok-fora')) {
+      if (!estado.servico || estado.uf !== 'outro') return;
+      var f = base(); f.event = 'whatsapp_fora_area'; push(f);
+      var url = montarLink(estado.href, sufixo());
+      if (estado.alvo === '_blank') window.open(url, '_blank', 'noopener'); else window.location.href = url;
+      fechar('');
+    }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (m.hidden) return;
+    if (e.key === 'Escape') { e.preventDefault(); fechar('esc'); return; }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target === ok && !ok.getAttribute('href')) { e.preventDefault(); ok.click(); return; }
+    if (e.key !== 'Tab') return;
+    var f = focaveis();
+    if (!f.length) return;
+    var i = f.indexOf(document.activeElement);
+    if (e.shiftKey && (i <= 0)) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
+  });
 })();
 
 /* Âncoras internas: rolagem robusta com compensação do cabeçalho fixo e

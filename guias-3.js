@@ -263,8 +263,8 @@ module.exports = [
   {
     slug: "valor-do-adicional-de-insalubridade-2026",
     title: "Valor do adicional de insalubridade em 2026: quanto é por grau e o que a perícia confere",
-    seoTitle: "Valor da Insalubridade 2026: R$ 162,10 a R$ 648,40 por Grau",
-    desc: "Insalubridade em 2026, com salário mínimo de R$ 1.621: R$ 162,10 (10%), R$ 324,20 (20%) e R$ 648,40 (40%). Como a perícia define o grau pela NR 15.",
+    seoTitle: "Tabela de Insalubridade 2026: Valor de 10%, 20% e 40%",
+    desc: "Tabela da insalubridade 2026 com salário mínimo de R$ 1.621: R$ 162,10 (10%), R$ 324,20 (20%) e R$ 648,40 (40%). Como a perícia define o grau pela NR 15.",
     resumo: "Em 2026, com o salário mínimo de R$ 1.621,00 (Decreto 12.797/2025), o adicional de insalubridade é de R$ 162,10 por mês no grau mínimo (10%), R$ 324,20 no grau médio (20%) e R$ 648,40 no grau máximo (40%), conforme o art. 192 da CLT. O grau é definido por perícia, com base na NR 15.",
     crumb: "Valor da insalubridade 2026",
     lead: "Em 2026 o salário mínimo é de R$ 1.621,00 (Decreto nº 12.797, de 23 de dezembro de 2025). Como o art. 192 da CLT calcula o adicional de insalubridade sobre o salário mínimo, os valores mensais ficam em R$ 162,10 no grau mínimo, R$ 324,20 no grau médio e R$ 648,40 no grau máximo. O grau, porém, não vem do cargo nem da vontade das partes: é definido por perícia, com medição do agente e conferência das proteções, conforme a NR 15.",

@@ -4,8 +4,8 @@ module.exports = [
   {
     slug: "evte-estudo-de-viabilidade-tecnica-economica",
     title: "EVTE: o que é e como fazer o estudo de viabilidade técnica e econômica de um terreno ou empreendimento",
-    seoTitle: "EVTE: O Que É e Como Fazer o Estudo de Viabilidade",
-    desc: "EVTE (Estudo de Viabilidade Técnica e Econômica): o que é, como é feito, o que analisa em um terreno ou empreendimento, quem pode assinar e quanto custa.",
+    seoTitle: "EVTE: O Que É o Estudo de Viabilidade Técnica e Econômica",
+    desc: "EVTE é o Estudo de Viabilidade Técnica e Econômica: o que analisa no terreno ou empreendimento (zoneamento, custos, VGV, TIR), quem assina e quando fazer.",
     resumo: "EVTE é o Estudo de Viabilidade Técnica e Econômica: o documento que mostra, com números, se um terreno ou empreendimento imobiliário vale o investimento. Ele analisa legislação e zoneamento, o produto possível, custos, receitas (VGV) e prazos, e calcula indicadores como TIR, VPL, payback e exposição de caixa, antes da compra do terreno ou do lançamento.",
     crumb: "O que é EVTE",
     lead: "EVTE é a sigla de Estudo de Viabilidade Técnica e Econômica. É o documento que responde, com números, se um terreno ou projeto imobiliário vale o investimento antes de você comprar, aprovar ou lançar.",
@@ -55,8 +55,8 @@ module.exports = [
   {
     slug: "afericao-de-obra-sero",
     title: "Aferição de obra no SERO: como fazer, como calcular o INSS da obra e o que reduz o valor",
-    seoTitle: "Aferição de Obra no SERO: Como Fazer e Calcular o INSS",
-    desc: "Como fazer a aferição de obra no SERO e calcular o INSS da construção: área aferida, fator social, notas fiscais, decadência e DCTFWeb.",
+    seoTitle: "Aferição de Obra no SERO: Como Fazer, Área Aferida e Cálculo",
+    desc: "Passo a passo da aferição de obra no SERO: área aferida (antiga DISO), fator social, notas fiscais, decadência e DCTFWeb, e o que reduz o INSS da obra.",
     resumo: "Aferição de obra é o cálculo, feito no SERO da Receita Federal, de quanto INSS uma construção deve. O sistema estima a mão de obra pela área, pela destinação e pelo custo de referência, e desconta fator social, notas fiscais, créditos e períodos em decadência. O resultado define se a CND sai sem débito ou com guia a pagar.",
     crumb: "Aferição de obra",
     lead: "Aferição de obra é o procedimento da Receita Federal que calcula quanto de INSS uma construção deve. Ela é feita no SERO, o Serviço Eletrônico para Aferição de Obras, e é o passo que define se a CND sai com débito zero ou com uma guia para pagar.",

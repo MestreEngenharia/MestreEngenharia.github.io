@@ -252,14 +252,15 @@
   m.hidden = true;
   m.innerHTML =
     '<div class="wa-box" role="dialog" aria-modal="true" aria-labelledby="wa-tit" aria-describedby="wa-sub">' +
-      '<h2 id="wa-tit">Antes de abrir o WhatsApp</h2>' +
+      '<h2 id="wa-tit" tabindex="-1">Antes de abrir o WhatsApp</h2>' +
       '<p id="wa-sub" class="wa-sub">Duas respostas rápidas para o engenheiro certo já te atender.</p>' +
+      '<p class="wa-aviso">Somos engenharia: fazemos laudos, perícias e estudos técnicos. Não intermediamos compra, venda ou aluguel de imóveis.</p>' +
+      '<p class="wa-resumo" hidden><span>Serviço: <b class="wa-resumo-nome"></b></span> <button type="button" class="wa-trocar" aria-label="Trocar o serviço">trocar</button></p>' +
       '<p class="wa-q" id="wa-q1">Qual serviço você precisa?</p>' +
-      '<div class="wa-opts" role="group" aria-labelledby="wa-q1">' + SERVICOS.map(function (s) { return chip('servico', s); }).join('') + '</div>' +
+      '<div class="wa-opts wa-opts-sv" role="group" aria-labelledby="wa-q1">' + SERVICOS.map(function (s) { return chip('servico', s); }).join('') + '</div>' +
       '<p class="wa-q" id="wa-q2">Onde fica o imóvel, a obra ou a empresa?</p>' +
       '<div class="wa-opts wa-opts-uf" role="group" aria-labelledby="wa-q2">' + ESTADOS.map(function (s) { return chip('estado', s); }).join('') + '</div>' +
       '<p class="wa-fora" hidden>Atendemos imóveis e obras em Santa Catarina, Paraná e Rio Grande do Sul. Se o seu caso for em outro estado, fale com a gente para vermos se é possível.</p>' +
-      '<p class="wa-aviso">Somos engenharia: fazemos laudos, perícias e estudos técnicos. Não intermediamos compra, venda ou aluguel de imóveis.</p>' +
       '<p class="wa-falta" role="alert" hidden>Responda as duas perguntas para continuar.</p>' +
       '<div class="wa-acoes">' +
         '<a class="btn btn-gold wa-ok" role="button" aria-disabled="true" tabindex="0">Abrir conversa no WhatsApp</a>' +
@@ -274,7 +275,31 @@
   var okFora = m.querySelector('.wa-ok-fora');
   var fora = m.querySelector('.wa-fora');
   var falta = m.querySelector('.wa-falta');
+  var tit = m.querySelector('#wa-tit');
+  var resumo = m.querySelector('.wa-resumo');
+  var resumoNome = m.querySelector('.wa-resumo-nome');
+  var q1 = m.querySelector('#wa-q1');
+  var q2 = m.querySelector('#wa-q2');
+  var listaSv = m.querySelector('.wa-opts-sv');
   var estado = { origem: null, href: '', alvo: '_blank', servico: '', uf: '' };
+
+  /* Servico ja definido pela pagina: uma linha so ("Servico: X" + trocar).
+     Sem servico marcado, a lista fica aberta. */
+  var compacto = function (sim) {
+    resumo.hidden = !sim;
+    q1.hidden = sim;
+    listaSv.hidden = sim;
+    if (sim) resumoNome.textContent = porId(estado.servico).rotulo;
+  };
+  /* Depois de escolher o servico, rola a janela ate a pergunta do estado. */
+  var irParaEstado = function () {
+    var topo = q2.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 10;
+    topo = Math.max(0, Math.min(topo, box.scrollHeight - box.clientHeight));
+    var suave = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    try { box.scrollTo({ top: topo, behavior: suave ? 'smooth' : 'auto' }); } catch (e) { box.scrollTop = topo; }
+    /* Se a rolagem suave nao acontecer (economia de energia, navegador antigo), vai direto. */
+    setTimeout(function () { if (!m.hidden && Math.abs(box.scrollTop - topo) > 20) box.scrollTop = topo; }, 700);
+  };
 
   var marcar = function (grupo, valor) {
     m.querySelectorAll('.wa-opt[data-grupo="' + grupo + '"]').forEach(function (b) {
@@ -327,11 +352,12 @@
     falta.hidden = true;
     var sug = servicoSugerido(estado.href);
     if (sug) marcar('servico', sug); else atualizar();
+    compacto(!!sug);
     m.hidden = false;
     box.scrollTop = 0;
     document.documentElement.classList.add('wa-aberto');
-    var primeiro = m.querySelector('.wa-opt[aria-pressed="true"]') ? m.querySelector('.wa-opt[data-grupo="estado"]') : m.querySelector('.wa-opt');
-    setTimeout(function () { try { primeiro.focus({ preventScroll: true }); } catch (e) { primeiro.focus(); } }, 30);
+    /* Foco no titulo, e nao numa opcao: a borda de foco parecia opcao marcada. */
+    setTimeout(function () { try { tit.focus({ preventScroll: true }); } catch (e) { tit.focus(); } }, 30);
   };
   var fechar = function (como) {
     if (m.hidden) return;
@@ -350,7 +376,17 @@
   m.addEventListener('click', function (e) {
     if (e.target === m) { fechar('fora'); return; }
     var opt = e.target.closest('.wa-opt');
-    if (opt) { marcar(opt.getAttribute('data-grupo'), opt.getAttribute('data-valor')); return; }
+    if (opt) {
+      marcar(opt.getAttribute('data-grupo'), opt.getAttribute('data-valor'));
+      if (opt.getAttribute('data-grupo') === 'servico') irParaEstado();
+      return;
+    }
+    if (e.target.closest('.wa-trocar')) {
+      compacto(false);
+      var sel = listaSv.querySelector('.wa-opt[aria-pressed="true"]') || listaSv.querySelector('.wa-opt');
+      try { sel.focus({ preventScroll: true }); } catch (e2) { sel.focus(); }
+      return;
+    }
     if (e.target.closest('.wa-voltar')) { fechar('voltar'); return; }
     if (e.target.closest('.wa-ok')) {
       if (!ok.getAttribute('href')) {

@@ -315,7 +315,7 @@ const SERVICES = [
     seoDesc: 'Licenciamento ambiental no IMA/SC (LAP, LAI, LAO), laudos e perícias ambientais, PGRS, PGRSS, PGRCC, MTR, passivo, drenagem e CAR em Itajaí e SC.',
     tagline: 'Do diagnóstico do terreno à licença de operação: engenharia ambiental para empreendimentos, indústrias, postos, clínicas e imóveis rurais em Itajaí e Santa Catarina.',
     img: '../assets/img/fotos/1441974231531-c6227db76b6e-w1600.webp',
-    imgMobile: '../assets/img/fotos/1441974231531-c6227db76b6e-w1200.webp',
+    imgMobile: '../assets/img/fotos/1441974231531-c6227db76b6e-w900.webp',
     wa: 'serviços ambientais (licenciamento, laudos ou resíduos)',
     answer: 'Prestamos serviços de engenharia ambiental completos: licenciamento e gestão de condicionantes no IMA/SC e nos órgãos municipais, laudos e perícias ambientais, planos de resíduos (PGRS, PGRSS e PGRCC), MTR e DMR, análise de solo e passivo ambiental em postos de combustíveis, hidrologia e drenagem, outorga, CAR e obrigações junto ao IBAMA (CTF, RAPP e TCFA). Atendemos Itajaí, o complexo portuário e todo o litoral catarinense.',
     deliver: ['Licenças LAP, LAI e LAO protocoladas e acompanhadas até a emissão, com gestão de condicionantes', 'Laudos, estudos e pareceres com ART, no formato exigido pelo órgão ou pelo juízo', 'PGRS, PGRSS e PGRCC prontos para protocolo, com treinamento da equipe', 'Relatórios de monitoramento de solo, água subterrânea e efluentes', 'CAR, outorga, CTF do IBAMA e RAPP entregues e regularizados'],
@@ -414,7 +414,7 @@ const SERVICES = [
     seoDesc: 'Assistente técnico em perícias trabalhistas em Itajaí, Florianópolis e SC: insalubridade, periculosidade, EPI, PGR, LTCAT, quesitos e impugnação de laudos.',
     tagline: 'Prova técnica de engenharia para ações de insalubridade e periculosidade, do quesito à impugnação do laudo.',
     img: '../assets/img/fotos/1504307651254-35680f356dfd-w1200.webp',
-    imgMobile: '../assets/img/fotos/1504307651254-35680f356dfd-w1200.webp',
+    imgMobile: '../assets/img/fotos/1504307651254-35680f356dfd-w900.webp',
     wa: 'assistência técnica em perícia trabalhista',
     answer: 'Atuamos como assistentes técnicos de engenharia em perícias trabalhistas de insalubridade e periculosidade: avaliação de agentes físicos e químicos, análise de EPI e EPC, revisão de PGR e LTCAT, quesitos e impugnação de laudos. Atendemos advogados e empresas em Itajaí, Florianópolis e todo o Sul.',
     deliver: ['Quesitos técnicos para a perícia de insalubridade ou periculosidade', 'Acompanhamento da perícia no local, com medições próprias quando cabível', 'Parecer técnico divergente ou de concordância, com base nas NR 15, NR 16 e NR 6', 'Análise da documentação de SST: PGR, PPRA, LTCAT, fichas de EPI e CA', 'Impugnação técnica de laudo pericial, ponto a ponto'],
@@ -563,9 +563,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:image:width" content="1409">
 <meta property="og:image:height" content="781">
 <meta property="og:image:alt" content="Mestre Engenharia Avaliações e Perícias">
-<link rel="preload" href="../assets/fonts/Montserrat-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/SourceSans3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="preload" as="image" href="${s.imgMobile}" type="image/webp" media="(max-width:640px)" fetchpriority="high">
 <link rel="stylesheet" href="../assets/style.css">
 <style>@media(max-width:640px){.svc-bg{background-image:url('${s.imgMobile}')!important}}</style>
 <script type="application/ld+json">
@@ -935,11 +933,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta property="og:image:width" content="1409">
 <meta property="og:image:height" content="781">
 <meta property="og:image:alt" content="Mestre Engenharia Avaliações e Perícias">
-<link rel="preload" href="../assets/fonts/Montserrat-800-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/SourceSans3-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/fonts.css">
+<link rel="preload" as="image" href="../assets/img/fotos/1429497419816-9ca5cfb4571a-w900.webp" type="image/webp" media="(max-width:640px)" fetchpriority="high">
 <link rel="stylesheet" href="../assets/style.css">
-<style>@media(max-width:640px){.svc-bg{background-image:url('../assets/img/fotos/1429497419816-9ca5cfb4571a-w1200.webp')!important}}</style>
+<style>@media(max-width:640px){.svc-bg{background-image:url('../assets/img/fotos/1429497419816-9ca5cfb4571a-w900.webp')!important}}</style>
 <style>
   .etp-list{list-style:none;padding:0;margin:34px 0 0;display:grid;gap:14px}
   .etp{display:flex;gap:18px;align-items:flex-start;background:var(--white);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;box-shadow:0 2px 14px rgba(6,37,61,.05)}

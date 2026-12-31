@@ -1345,7 +1345,7 @@ console.log('gerado: inss-de-obra-cnd/index.html');
 
 /* sitemap.xml */
 const LASTMOD = '2026-11-15';
-const pages = ['', 'inss-de-obra-cnd/', 'politica-de-privacidade/', ...SERVICES.filter(s => !s.pilar).map(s => `servicos/${s.slug}.html`)];
+const pages = ['', 'inss-de-obra-cnd/', 'analise-de-matricula/', 'politica-de-privacidade/', ...SERVICES.filter(s => !s.pilar).map(s => `servicos/${s.slug}.html`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${pages.map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${LASTMOD}</lastmod><changefreq>monthly</changefreq><priority>${p === '' ? '1.0' : p.startsWith('politica') ? '0.3' : '0.8'}</priority></url>`).join('\n')}
@@ -1368,6 +1368,7 @@ const llms = `# Mestre Engenharia Avaliações e Perícias
 - [Perícia Judicial e Assistência Técnica](${SITE}/servicos/pericia.html): Perito nomeado e assistente técnico das partes, quesitos, pareceres e impugnações.
 - [Topografia e Drones](${SITE}/servicos/topografia.html): Georreferenciamento INCRA/SIGEF, aerofotogrametria, locação de obra e volumetria.
 - [Regularização de Imóveis](${SITE}/servicos/regularizacao.html): Averbação, Habite-se, retificação de área, REURB e trâmites em cartório.
+- [Análise Prévia de Matrícula](${SITE}/analise-de-matricula/): Relatório técnico da matrícula do imóvel em até 48 horas úteis: área, confrontantes, averbações, ônus, localização, APP e zoneamento. Pedido pelo WhatsApp.
 - [Vistorias e Inspeções](${SITE}/servicos/vistorias.html): Inspeção predial (NBR 16747), cautelar de vizinhança, recebimento de obra e patologias.
 - [Incorporação e Viabilidade](${SITE}/servicos/incorporacao.html): EVTE, Quadros da NBR 12.721 e tabela de vendas.
 - [Laudos Ambientais](${SITE}/servicos/ambiental.html): Viabilidade ambiental, hidrologia, CIP e apoio ao licenciamento.

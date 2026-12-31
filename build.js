@@ -50,14 +50,14 @@ const SERVICES = [
     title: 'Avaliação de Imóveis Urbanos e Rurais',
     h1: 'Avaliação de Imóveis Urbanos e Rurais em Itajaí e SC',
     seoTitle: 'Avaliação de Imóveis em Itajaí: Laudo NBR 14653 com ART',
-    seoDesc: 'Laudo de avaliação de imóveis em Itajaí e região pela NBR 14653, aceito por bancos, juízes e cartórios. A partir de R$ 1.900. Proposta em um dia útil.',
+    seoDesc: 'Laudo de avaliação de imóveis em Itajaí e região pela NBR 14653, aceito por bancos, juízes e cartórios. A partir de R$ 1.900, com proposta sem compromisso.',
     tagline: 'O valor justo e fundamentado do seu imóvel, com laudo conforme a NBR 14653. Aceito por bancos, juízos e órgãos públicos.',
     img: '../assets/img/fotos/1560518883-ce09059eeffa-w1600.webp',
     imgMobile: '../assets/img/fotos/1560518883-ce09059eeffa-w900.webp',
     wa: 'um laudo de avaliação de imóvel',
     waSuffix: 'Finalidade: ___',
     priceFrom: 1900,
-    answer: 'Fazemos a avaliação de imóveis urbanos e rurais conforme a NBR 14653, com laudo assinado por engenheiro registrado no CREA e no IBAPE/SC. O laudo é aceito por bancos, juízos, cartórios e órgãos públicos. É um serviço técnico contratado: laudos urbanos partem de R$ 1.900 e a proposta com valor e prazo chega em até um dia útil. Atendemos Itajaí, Balneário Camboriú, Florianópolis e todo o Sul.',
+    answer: 'Fazemos a avaliação de imóveis urbanos e rurais conforme a NBR 14653, com laudo assinado por engenheiro registrado no CREA e no IBAPE/SC. O laudo é aceito por bancos, juízos, cartórios e órgãos públicos. É um serviço técnico contratado: laudos urbanos partem de R$ 1.900 e a proposta traz valor e prazo antes de qualquer trabalho. Atendemos Itajaí, Balneário Camboriú, Florianópolis e todo o Sul.',
     deliver: ['Laudo de avaliação em PDF, com fotos, pesquisa de mercado e tratamento estatístico', 'Metodologia e grau de fundamentação conforme a NBR 14653', 'Memória de cálculo e anexos: matrícula, plantas e comparáveis', 'ART registrada no CREA-SC', 'Prazo de entrega definido na proposta'],
     introTitle: 'Saber o valor real muda a sua negociação.',
     intro: 'Uma avaliação bem feita evita que você venda barato, compre caro ou aceite uma indenização injusta. Nossos laudos analisam mercado, localização, acessos, zoneamento e o potencial de uso do imóvel, sempre com os métodos científicos da NBR 14653. Somos engenheiros avaliadores e peritos avaliadores com atuação em Itajaí, Balneário Camboriú, Florianópolis e em todo o litoral catarinense.',
@@ -77,7 +77,7 @@ const SERVICES = [
     ],
     norms: ['NBR 14653-1 · Procedimentos gerais', 'NBR 14653-2 · Imóveis urbanos', 'NBR 14653-3 · Imóveis rurais', 'IBAPE'],
     faq: [
-      { q: 'Quanto custa um laudo de avaliação de imóvel?', a: 'Laudos de imóveis urbanos a partir de R$ 1.900. O valor final depende do tipo de imóvel (apartamento, casa, terreno, galpão ou área rural), da finalidade do laudo e da urgência. Enviamos a proposta com valor e prazo em até um dia útil pelo WhatsApp.' },
+      { q: 'Quanto custa um laudo de avaliação de imóvel?', a: 'Laudos de imóveis urbanos a partir de R$ 1.900. O valor final depende do tipo de imóvel (apartamento, casa, terreno, galpão ou área rural), da finalidade do laudo e da urgência. A proposta com valor e prazo é enviada pelo WhatsApp.' },
       { q: 'A avaliação é gratuita?', a: 'Não. O laudo de avaliação é um trabalho técnico conforme a NBR 14653, com vistoria, pesquisa de mercado, tratamento estatístico e ART de engenheiro registrado no CREA. O orçamento é enviado sem compromisso de contratação.' },
       { q: 'Como saber quanto vale meu imóvel ou terreno?', a: 'O valor de mercado sai da comparação com imóveis semelhantes ofertados e vendidos na região, tratada por estatística, somada à análise de localização, área, padrão, conservação e do que o zoneamento permite construir. O laudo de avaliação documenta esse cálculo conforme a NBR 14653 e é assinado por engenheiro, com ART.' },
       { q: 'Qual a diferença entre avaliador de imóveis e corretor?', a: 'O corretor emite o PTAM, uma opinião de valor voltada à comercialização. O engenheiro avaliador, registrado no CREA e no IBAPE, elabora o laudo de avaliação conforme a NBR 14653, com pesquisa de mercado, tratamento estatístico e responsabilidade técnica (ART). É esse laudo que bancos, juízos e órgãos públicos exigem.' },
@@ -87,7 +87,7 @@ const SERVICES = [
       { q: 'Vocês avaliam imóveis em outras cidades?', a: 'Sim. Atendemos Santa Catarina, Paraná e Rio Grande do Sul, a partir das nossas unidades de Itajaí e Florianópolis. O deslocamento entra na proposta.' }
     ],
     ctaTitle: 'Precisa de um laudo de avaliação?',
-    ctaText: 'Conte a finalidade do laudo pelo WhatsApp e receba a proposta com valor e prazo em até um dia útil.',
+    ctaText: 'Conte a finalidade do laudo pelo WhatsApp e receba a proposta com valor e prazo.',
     note: {
       kicker: 'Opinião de preço x laudo técnico',
       title: 'Não é a mesma coisa, e o destino do documento mostra a diferença.',
@@ -106,11 +106,11 @@ const SERVICES = [
     h1: 'Perícia Judicial e Assistência Técnica em Itajaí e SC',
     seoTitle: 'Perícia de Engenharia em Itajaí: Perito e Assistente Técnico',
     seoDesc: 'Perito engenheiro e assistente técnico em Itajaí e SC: quesitos, acompanhamento da perícia, parecer e impugnação de laudo. Mais de 500 nomeações judiciais.',
-    tagline: 'Base técnica para decisões judiciais e apoio estratégico para advogados. Mais de 500 processos assessorados em SC, PR e RS.',
+    tagline: 'Base técnica para decisões judiciais e apoio estratégico para advogados. Mais de 500 nomeações judiciais em SC, PR e RS.',
     img: '../assets/img/fotos/1450101499163-c8848c66ca85-w1600.webp',
     imgMobile: '../assets/img/fotos/1450101499163-c8848c66ca85-w900.webp',
     wa: 'assistência técnica judicial ou perícia',
-    answer: 'Atuamos como peritos nomeados pelo juízo e como assistentes técnicos das partes em perícias de engenharia: avaliação, vícios construtivos, imóveis, obras e topografia. Mais de 500 processos assessorados em comarcas de SC, PR e RS, com trabalho fundamentado nas normas ABNT e no CPC.',
+    answer: 'Atuamos como peritos nomeados pelo juízo e como assistentes técnicos das partes em perícias de engenharia: avaliação, vícios construtivos, imóveis, obras e topografia. Mais de 500 nomeações judiciais em comarcas de SC, PR e RS, com trabalho fundamentado nas normas ABNT e no CPC.',
     deliver: ['Quesitos técnicos objetivos, entregues antes do prazo processual', 'Acompanhamento da vistoria pericial com registro próprio', 'Parecer técnico ou laudo pericial em PDF, com fotos, medições e fundamentação normativa', 'Impugnação técnica de laudo, ponto a ponto', 'ART registrada no CREA-SC'],
     introTitle: 'Engenharia aliada ao Direito.',
     intro: 'Atuamos como peritos nomeados pelo Juízo e como assistentes técnicos das partes. Produzimos prova técnica fundamentada nas normas ABNT e alinhada ao CPC, com uma equipe multidisciplinar que amplia as chances de êxito da ação.',
@@ -256,7 +256,7 @@ const SERVICES = [
     ],
     norms: ['NBR 16747 · Inspeção predial', 'NBR 12722 · Vizinhança', 'NBR 15575 · Desempenho', 'NBR 13752 · Perícias', 'IBAPE'],
     faq: [
-      { q: 'Quanto custa uma vistoria de imóvel novo?', a: 'O valor varia com a área e o tipo do imóvel (apartamento, casa ou sala comercial) e com a região. Enviamos a proposta no mesmo dia pelo WhatsApp. O laudo com ART costuma custar uma fração dos reparos que ele evita que fiquem por sua conta.' },
+      { q: 'Quanto custa uma vistoria de imóvel novo?', a: 'O valor varia com a área e o tipo do imóvel (apartamento, casa ou sala comercial) e com a região. A proposta com valor e prazo é enviada pelo WhatsApp. O laudo com ART costuma custar uma fração dos reparos que ele evita que fiquem por sua conta.' },
       { q: 'Fazem vistoria cautelar de vizinhança e inspeção predial em Itajaí e Balneário Camboriú?', a: 'Sim. Atendemos Itajaí, Balneário Camboriú, Navegantes, Camboriú, Itapema e região, para construtoras, condomínios, compradores e vizinhos de obra. O laudo sai com registro fotográfico e ART.' },
       { q: 'Preciso de engenheiro para a vistoria de entrega de chaves?', a: 'Não é obrigatório, mas faz diferença. A vistoria feita por engenheiro, com laudo fotográfico e ART, tem valor probatório: a construtora precisa reparar as não conformidades apontadas e, se houver litígio, o documento fundamenta a reclamação. Um checklist comum não tem o mesmo peso.' },
       { q: 'Fazem vistoria de imóvel para locação?', a: 'Sim. Vistoria de entrada e de saída com laudo fotográfico detalhado do estado do imóvel, útil para imobiliárias, locadores e locatários que querem evitar disputas ao fim do contrato.' },
@@ -297,7 +297,7 @@ const SERVICES = [
     ],
     norms: ['NBR 12721 · Incorporação', 'Lei 4.591/64 · Incorporações', 'CUB/SC · Sinduscon', 'Receita Federal · CNO'],
     faq: [
-      { q: 'Quanto custa o estudo de viabilidade e os quadros da NBR 12.721?', a: 'O valor depende do porte do empreendimento e do estágio do projeto. Enviamos a proposta em até um dia útil após conhecer o terreno e o produto pretendido.' },
+      { q: 'Quanto custa o estudo de viabilidade e os quadros da NBR 12.721?', a: 'O valor depende do porte do empreendimento e do estágio do projeto. Enviamos a proposta depois de conhecer o terreno e o produto pretendido.' },
       { q: 'Os quadros da NBR 12.721 precisam de ART?', a: 'Sim. O cartório exige os quadros assinados por profissional habilitado com ART, junto com o memorial de incorporação e a documentação prevista na Lei 4.591/64.' },
       { q: 'Vocês analisam o terreno antes da compra?', a: 'Sim. Verificamos potencial construtivo, restrições urbanísticas e ambientais, custos de infraestrutura e o resultado esperado, para você decidir antes de assinar.' },
       { q: 'Quando fazer o estudo de viabilidade?', a: 'Antes de comprar o terreno. É a forma mais barata de evitar um investimento ruim. Você decide com projeções de custo, receita e retorno fundamentadas em CUB/SC e dados reais de mercado.' },
@@ -598,6 +598,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="../index.html#sobre">Sobre nós</a>
       <a href="../index.html#faq">Dúvidas</a>
       <a href="../guias/">Guias</a>
+      <a href="/trabalhe-conosco/">Trabalhe conosco</a>
       <a href="../index.html#contato">Contato</a>
     </nav>
     <div class="nav-cta">
@@ -761,6 +762,7 @@ ${s.note ? `<section class="section mistbg">
         <h4>Serviços</h4>
         <ul>
           ${SERVICES.map(x => `<li><a href="${x.href || x.slug + '.html'}">${x.nav}${x.novo ? ' <span class="tag-novo">Destaque</span>' : ''}</a></li>`).join('\n          ')}
+          <li><a href="/analise-de-matricula/">Análise de Matrícula</a></li>
         </ul>
       </div>
       <div>
@@ -771,6 +773,7 @@ ${s.note ? `<section class="section mistbg">
           <li><a href="../index.html#faq">Dúvidas frequentes</a></li>
           <li><a href="../guias/">Guias técnicos</a></li>
           <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="/trabalhe-conosco/">Trabalhe conosco</a></li>
         </ul>
       </div>
       <div>
@@ -785,7 +788,7 @@ ${s.note ? `<section class="section mistbg">
       </div>
     </div>
     <div class="f-bottom">
-      <span>© 2026 Mestre Engenharia Avaliações e Perícias Ltda · Itajaí e Florianópolis/SC · Todos os direitos reservados. · <a href="../politica-de-privacidade/" style="color:inherit;text-decoration:underline">Política de Privacidade</a></span>
+      <span>© Mestre Engenharia Avaliações e Perícias Ltda · Itajaí e Florianópolis/SC · Todos os direitos reservados. · Revisão 2027 ·<a href="../politica-de-privacidade/" style="color:inherit;text-decoration:underline">Política de Privacidade</a></span>
       <div class="f-social">
         <a href="https://www.instagram.com/mestre_engenharia" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.5a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
@@ -831,7 +834,8 @@ function pilarSchema() {
       {
         '@type': 'ProfessionalService',
         '@id': `${SITE}/inss-de-obra-cnd/#servico`,
-        name: 'Mestre Engenharia Avaliações e Perícias',
+        parentOrganization: { '@id': `${SITE}/#org` },
+        name:'Mestre Engenharia Avaliações e Perícias',
         description: 'Engenharia especializada em regularização de obras na Receita Federal: INSS de obra, aferição no SERO, CNO, DCTFWeb e emissão de CND para averbação.',
         url: `${SITE}/inss-de-obra-cnd/`,
         telephone: '+55-47-3083-9548',
@@ -1272,6 +1276,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h4>Serviços</h4>
         <ul>
           ${SERVICES.map(x => `<li><a href="${x.pilar ? './' : '../servicos/' + x.slug + '.html'}">${x.nav}${x.novo ? ' <span class="tag-novo">Destaque</span>' : ''}</a></li>`).join('\n          ')}
+          <li><a href="/analise-de-matricula/">Análise de Matrícula</a></li>
         </ul>
       </div>
       <div>
@@ -1282,6 +1287,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="../index.html#faq">Dúvidas frequentes</a></li>
           <li><a href="../guias/">Guias técnicos</a></li>
           <li><a href="../index.html#contato">Contato</a></li>
+          <li><a href="/trabalhe-conosco/">Trabalhe conosco</a></li>
         </ul>
       </div>
       <div>
@@ -1296,7 +1302,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="f-bottom">
-      <span>© 2026 Mestre Engenharia Avaliações e Perícias Ltda · Itajaí e Florianópolis/SC · Todos os direitos reservados. · <a href="../politica-de-privacidade/" style="color:inherit;text-decoration:underline">Política de Privacidade</a></span>
+      <span>© Mestre Engenharia Avaliações e Perícias Ltda · Itajaí e Florianópolis/SC · Todos os direitos reservados. · Revisão 2027 ·<a href="../politica-de-privacidade/" style="color:inherit;text-decoration:underline">Política de Privacidade</a></span>
       <div class="f-social">
         <a href="https://www.instagram.com/mestre_engenharia" target="_blank" rel="noopener" aria-label="Instagram">
           <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.5a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>
@@ -1344,11 +1350,13 @@ fs.writeFileSync(path.join(pilarDir, 'index.html'), pilarPage(), 'utf8');
 console.log('gerado: inss-de-obra-cnd/index.html');
 
 /* sitemap.xml */
-const LASTMOD = '2026-11-15';
-const pages = ['', 'inss-de-obra-cnd/', 'analise-de-matricula/', 'politica-de-privacidade/', ...SERVICES.filter(s => !s.pilar).map(s => `servicos/${s.slug}.html`)];
+// Data da geração, no fuso de quem roda o build (não usar toISOString, que é UTC e vira o dia à noite)
+const _hoje = new Date();
+const LASTMOD = `${_hoje.getFullYear()}-${String(_hoje.getMonth() + 1).padStart(2, '0')}-${String(_hoje.getDate()).padStart(2, '0')}`;
+const pages = ['', 'inss-de-obra-cnd/', 'analise-de-matricula/', 'trabalhe-conosco/', 'politica-de-privacidade/', ...SERVICES.filter(s => !s.pilar).map(s => `servicos/${s.slug}.html`)];
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${pages.map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${LASTMOD}</lastmod><changefreq>monthly</changefreq><priority>${p === '' ? '1.0' : p.startsWith('politica') ? '0.3' : '0.8'}</priority></url>`).join('\n')}
+${pages.map(p => `  <url><loc>${SITE}/${p}</loc><lastmod>${LASTMOD}</lastmod><changefreq>monthly</changefreq><priority>${p === '' ? '1.0' : p.startsWith('politica') ? '0.3' : p.startsWith('trabalhe') ? '0.5' : '0.8'}</priority></url>`).join('\n')}
 </urlset>
 `;
 fs.writeFileSync(path.join(__dirname, 'sitemap.xml'), sitemap, 'utf8');
@@ -1373,7 +1381,6 @@ const llms = `# Mestre Engenharia Avaliações e Perícias
 - [Incorporação e Viabilidade](${SITE}/servicos/incorporacao.html): EVTE, Quadros da NBR 12.721 e tabela de vendas.
 - [Laudos Ambientais](${SITE}/servicos/ambiental.html): Viabilidade ambiental, hidrologia, CIP e apoio ao licenciamento.
 - [Perícia e Assistência Técnica Trabalhista](${SITE}/servicos/trabalhista.html): Assistente técnico de engenharia em perícias de insalubridade e periculosidade (NR 15, NR 16, NR 6), revisão de PGR e LTCAT, quesitos e impugnação de laudos.
-- [Perícia e Assistência Técnica Trabalhista](${SITE}/servicos/trabalhista.html): Assistente técnico de engenharia em perícias de insalubridade e periculosidade (NR 15, NR 16, NR 6), revisão de PGR e LTCAT, quesitos e impugnação de laudos.
 
 ## Perguntas frequentes (resumo)
 
@@ -1381,6 +1388,7 @@ ${llmsFaq}
 
 ## Outras páginas
 
+- [Trabalhe conosco · Rede de parceiros](${SITE}/trabalhe-conosco/): Cadastro de parceiros técnicos (serviço por demanda) e banco de talentos (emprego ou estágio), com rede em expansão no RS, em SC, no PR e em SP.
 - [Política de Privacidade](${SITE}/politica-de-privacidade/)
 
 ## Dados da empresa
@@ -1403,6 +1411,9 @@ console.log('OK: ' + SERVICES.length + ' páginas.');
 
 /* páginas auxiliares: 404.html e política de privacidade (mesmo cabeçalho/rodapé) */
 require('./build-pages.js')({ SERVICES, SITE, fs, path, dir: __dirname });
+
+/* análise prévia de matrícula (usa o cabeçalho e o rodapé da política de privacidade, gerada logo acima) */
+require('./build-matricula.js')({ SITE, dir: __dirname });
 
 /* guias (páginas satélite) */
 require('./build-guias.js')({ SERVICES, SITE, fs, path, dir: __dirname });

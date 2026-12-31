@@ -152,12 +152,17 @@
     var a = e.target.closest && e.target.closest('a[data-wa-href], a[href*="wa.me"], a[href*="api.whatsapp.com"]');
     if (!a || a.closest('.wa-modal')) return;
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({
+    var ev = {
       event: 'clique_whatsapp',
       wa_pagina: location.pathname,
       wa_posicao: posicao(a),
       wa_servico: servico(a.getAttribute('data-wa-href') || a.getAttribute('href') || '')
-    });
+    };
+    /* Com a janela de confirmacao o visitante continua na pagina: a janela
+       aparece primeiro e o evento vai em seguida (resposta ao toque mais
+       rapida no celular). Link direto, sem janela: envia na hora. */
+    if (a.hasAttribute('data-wa-href')) setTimeout(function () { window.dataLayer.push(ev); }, 60);
+    else window.dataLayer.push(ev);
   }, true);
   window.__waPosicao = posicao;
 })();
@@ -195,11 +200,13 @@
     { id: 'ambiental', rotulo: 'Laudos e estudos ambientais', re: /ambient|licen[cç]a|licenciamento|hidrol|res[ií]duo|pgrs|solo|passivo|\bapp\b|\bcar\b|outorga|drenagem|efluente|vegeta/i },
     { id: 'trabalhista', rotulo: 'Perícia trabalhista e segurança do trabalho', re: /insalubridade|periculosidade|trabalhist|seguran[cç]a do trabalho/i },
     { id: 'inss', rotulo: 'INSS de obra e CND', re: /\binss\b|\bcnd\b|aferi[cç][aã]o|\bsero\b|dctfweb/i },
+    { id: 'matricula', rotulo: 'Análise de matrícula', re: /matr[ií]cula/i },
     { id: 'outro', rotulo: 'Outro serviço de engenharia', re: null }
   ];
   /* Ordem de teste no texto da mensagem: o mais especifico primeiro. */
   var ORDEM = ['inss', 'trabalhista', 'ambiental', 'incorporacao', 'topografia', 'vistorias', 'regularizacao', 'pericia', 'avaliacao'];
   var PAGINAS = [
+    [/analise-de-matricula/, 'matricula'],
     [/servicos\/avaliacao/, 'avaliacao'], [/servicos\/pericia/, 'pericia'], [/servicos\/topografia/, 'topografia'],
     [/servicos\/regularizacao/, 'regularizacao'], [/servicos\/vistorias/, 'vistorias'], [/servicos\/incorporacao/, 'incorporacao'],
     [/servicos\/ambiental/, 'ambiental'], [/servicos\/trabalhista/, 'trabalhista'], [/inss-de-obra-cnd/, 'inss'],

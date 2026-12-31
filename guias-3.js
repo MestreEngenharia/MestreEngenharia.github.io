@@ -262,26 +262,26 @@ module.exports = [
   },
   {
     slug: "valor-do-adicional-de-insalubridade-2026",
-    title: "Valor do adicional de insalubridade em 2026: quanto é por grau e o que a perícia confere",
-    seoTitle: "Tabela de Insalubridade 2026: Valor de 10%, 20% e 40%",
-    desc: "Tabela da insalubridade 2026 com salário mínimo de R$ 1.621: R$ 162,10 (10%), R$ 324,20 (20%) e R$ 648,40 (40%). Como a perícia define o grau pela NR 15.",
-    resumo: "Em 2026, com o salário mínimo de R$ 1.621,00 (Decreto 12.797/2025), o adicional de insalubridade é de R$ 162,10 por mês no grau mínimo (10%), R$ 324,20 no grau médio (20%) e R$ 648,40 no grau máximo (40%), conforme o art. 192 da CLT. O grau é definido por perícia, com base na NR 15.",
-    crumb: "Valor da insalubridade 2026",
-    lead: "Em 2026 o salário mínimo é de R$ 1.621,00 (Decreto nº 12.797, de 23 de dezembro de 2025). Como o art. 192 da CLT calcula o adicional de insalubridade sobre o salário mínimo, os valores mensais ficam em R$ 162,10 no grau mínimo, R$ 324,20 no grau médio e R$ 648,40 no grau máximo. O grau, porém, não vem do cargo nem da vontade das partes: é definido por perícia, com medição do agente e conferência das proteções, conforme a NR 15.",
-    updated: "15 de novembro de 2026",
-    modified: "2026-11-15",
+    title: "Valor do adicional de insalubridade em 2027: quanto é por grau e o que a perícia confere",
+    seoTitle: "Tabela de Insalubridade 2027: Valor de 10%, 20% e 40%",
+    desc: "Tabela da insalubridade 2027 com salário mínimo de R$ 1.743: R$ 174,30 (10%), R$ 348,60 (20%) e R$ 697,20 (40%). Como a perícia define o grau pela NR 15.",
+    resumo: "Em 2027, com o salário mínimo de R$ 1.743,00 (Decreto 13.219/2026), o adicional de insalubridade é de R$ 174,30 por mês no grau mínimo (10%), R$ 348,60 no grau médio (20%) e R$ 697,20 no grau máximo (40%), conforme o art. 192 da CLT. O grau é definido por perícia, com base na NR 15.",
+    crumb: "Valor da insalubridade 2027",
+    lead: "Em 2027 o salário mínimo é de R$ 1.743,00 (Decreto nº 13.219, de 23 de dezembro de 2026). Como o art. 192 da CLT calcula o adicional de insalubridade sobre o salário mínimo, os valores mensais ficam em R$ 174,30 no grau mínimo, R$ 348,60 no grau médio e R$ 697,20 no grau máximo. O grau, porém, não vem do cargo nem da vontade das partes: é definido por perícia, com medição do agente e conferência das proteções, conforme a NR 15.",
+    updated: "30 de dezembro de 2026",
+    modified: "2026-12-30",
     published: "2026-11-05",
     services: ["trabalhista", "pericia"],
     wa: "assistência técnica em perícia de insalubridade",
-    keywords: "valor da insalubridade 2026, valor do adicional de insalubridade 2026, insalubridade 2026, adicional de insalubridade 10 20 40, salário mínimo 2026, grau de insalubridade, NR 15, perícia de insalubridade, base de cálculo insalubridade, súmula vinculante 4",
+    keywords: "valor da insalubridade 2027, valor do adicional de insalubridade 2027, insalubridade 2027, adicional de insalubridade 10 20 40, salário mínimo 2027, grau de insalubridade, NR 15, perícia de insalubridade, base de cálculo insalubridade, súmula vinculante 4",
     body: `
-<h2>Os valores de 2026</h2>
+<h2>Os valores de 2027</h2>
 <ul>
-  <li><strong>Grau mínimo (10%):</strong> R$ 162,10 por mês.</li>
-  <li><strong>Grau médio (20%):</strong> R$ 324,20 por mês.</li>
-  <li><strong>Grau máximo (40%):</strong> R$ 648,40 por mês.</li>
+  <li><strong>Grau mínimo (10%):</strong> R$ 174,30 por mês.</li>
+  <li><strong>Grau médio (20%):</strong> R$ 348,60 por mês.</li>
+  <li><strong>Grau máximo (40%):</strong> R$ 697,20 por mês.</li>
 </ul>
-<p>Os valores saem do art. 192 da CLT, que assegura adicional de 40%, 20% e 10% do salário mínimo conforme a classificação nos graus máximo, médio e mínimo, aplicado sobre o salário mínimo de R$ 1.621,00 fixado para 2026. Quando a convenção ou o acordo coletivo da categoria prevê base mais favorável (o salário-base, por exemplo), vale a norma coletiva.</p>
+<p>Os valores saem do art. 192 da CLT, que assegura adicional de 40%, 20% e 10% do salário mínimo conforme a classificação nos graus máximo, médio e mínimo, aplicado sobre o salário mínimo de R$ 1.743,00 fixado para 2027. Quando a convenção ou o acordo coletivo da categoria prevê base mais favorável (o salário-base, por exemplo), vale a norma coletiva.</p>
 
 <h2>Por que a base ainda é o salário mínimo</h2>
 <p>A Súmula Vinculante 4 do STF proíbe usar o salário mínimo como indexador de vantagens e também proíbe que o Judiciário substitua essa base por decisão própria. O efeito prático é que, até uma nova lei ou norma coletiva dispor de outra forma, o adicional continua calculado sobre o salário mínimo. Por isso o valor muda todo mês de janeiro, junto com o reajuste do mínimo.</p>
@@ -300,9 +300,9 @@ module.exports = [
 
 <h2>Como a Mestre Engenharia atua</h2>
 <p>Atuamos como assistentes técnicos de empresas e de reclamantes em perícias de insalubridade e periculosidade: avaliação prévia do ambiente, medições de ruído, calor e agentes químicos, análise de EPI e EPC, formulação de quesitos, acompanhamento da perícia e parecer técnico para impugnar ou sustentar o laudo. Veja o serviço em <a href="/servicos/trabalhista.html">Perícia e Assistência Técnica Trabalhista</a> e o guia <a href="/guias/adicional-de-insalubridade-o-que-a-pericia-mede/">Adicional de insalubridade: quem tem direito e o que a perícia mede</a>.</p>
-<p><small>Fontes: CLT, arts. 192, 193 e 195; Decreto nº 12.797/2025 (salário mínimo de 2026); Súmula Vinculante 4 do STF; NR 15 e anexos.</small></p>`,
+<p><small>Fontes: CLT, arts. 192, 193 e 195; Decreto nº 13.219/2026 (salário mínimo de 2027); Súmula Vinculante 4 do STF; NR 15 e anexos.</small></p>`,
     faq: [
-      { q: "Quanto é o adicional de insalubridade em 2026?", a: "Com o salário mínimo de R$ 1.621,00, o adicional é de R$ 162,10 no grau mínimo (10%), R$ 324,20 no grau médio (20%) e R$ 648,40 no grau máximo (40%), salvo norma coletiva com base mais favorável." },
+      { q: "Quanto é o adicional de insalubridade em 2027?", a: "Com o salário mínimo de R$ 1.743,00, o adicional é de R$ 174,30 no grau mínimo (10%), R$ 348,60 no grau médio (20%) e R$ 697,20 no grau máximo (40%), salvo norma coletiva com base mais favorável." },
       { q: "A base de cálculo é o salário mínimo ou o salário do empregado?", a: "Pela CLT, o salário mínimo. A Súmula Vinculante 4 do STF impede que o Judiciário troque essa base por decisão própria, então ela só muda por lei ou por norma coletiva da categoria." },
       { q: "Posso receber insalubridade e periculosidade ao mesmo tempo?", a: "Não. Quando há exposição aos dois, o empregado opta por um dos adicionais, conforme o art. 193, § 2º, da CLT." },
       { q: "O EPI retira o direito ao adicional?", a: "Só se neutralizar o agente de fato, o que a perícia confere com medição e com a prova de que o equipamento era adequado, entregue e de uso fiscalizado. Entregar o EPI sem comprovar a eficácia não basta." },

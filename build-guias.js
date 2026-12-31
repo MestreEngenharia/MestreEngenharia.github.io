@@ -40,14 +40,14 @@ const GUIAS = [
 
 <h2>Como funciona o laudo de vistoria da Mestre Engenharia</h2>
 <ol>
-  <li>Você envia o memorial descritivo e a data prevista de entrega pelo WhatsApp e recebe a proposta no mesmo dia.</li>
+  <li>Você envia o memorial descritivo e a data prevista de entrega pelo WhatsApp e recebe a proposta com valor e prazo.</li>
   <li>Um engenheiro faz a vistoria no imóvel, com testes de instalações, verificação de acabamentos e registro fotográfico de cada item.</li>
   <li>Você recebe o laudo com a lista de não conformidades classificadas por gravidade, pronto para ser protocolado na construtora.</li>
   <li>Se necessário, fazemos a revistoria após os reparos e, em caso de litígio, a equipe atua como assistente técnico.</li>
 </ol>
 <p>O serviço completo está descrito em <a href="/servicos/vistorias.html">Vistorias e Inspeções</a>. Para disputas já em andamento, veja <a href="/servicos/pericia.html">Perícia e Assistência Técnica</a>.</p>`,
     faq: [
-      { q: 'Quanto custa a vistoria de um apartamento novo?', a: 'O valor depende da área e do tipo do imóvel. Enviamos a proposta no mesmo dia pelo WhatsApp. Em geral o laudo custa uma fração dos reparos que ele evita que fiquem por conta do comprador.' },
+      { q: 'Quanto custa a vistoria de um apartamento novo?', a: 'O valor depende da área e do tipo do imóvel. A proposta com valor e prazo é enviada pelo WhatsApp. Em geral o laudo custa uma fração dos reparos que ele evita que fiquem por conta do comprador.' },
       { q: 'A construtora é obrigada a aceitar a presença do engenheiro na vistoria?', a: 'O comprador pode ser acompanhado por quem desejar na vistoria de entrega. Recomendamos avisar a construtora com antecedência e agendar um horário com tempo suficiente, normalmente de duas a três horas para um apartamento.' },
       { q: 'Já assinei o termo de recebimento. Ainda posso reclamar?', a: 'Sim. Os prazos do Código de Defesa do Consumidor e do Código Civil continuam valendo. A vistoria técnica documenta os vícios e o laudo fundamenta a reclamação formal ou, se preciso, a ação judicial.' },
       { q: 'Vocês atendem Balneário Camboriú, Navegantes e Camboriú?', a: 'Sim. Atendemos Itajaí, Balneário Camboriú, Navegantes, Camboriú, Brusque, Blumenau, Joinville, Florianópolis e todo o litoral catarinense.' },
@@ -236,6 +236,9 @@ module.exports = function (ctx) {
   const dataBR = iso => { const [y, m, d] = iso.split('-'); return (+d === 1 ? '1º' : String(+d)) + ' de ' + MESES[+m - 1] + ' de ' + y; };
   const byline = g => `Por <strong>Equipe técnica da Mestre Engenharia</strong>, registro CREA-SC 177486-6 · Publicado em ${dataBR(g.published || '2026-09-06')} · Atualizado em ${g.updated}`;
 
+  // guias e serviços de avaliação e de regularização também apontam para a análise prévia de matrícula
+  const comMatricula = slugs => slugs.some(s => s === 'avaliacao' || s === 'regularizacao');
+
   const guiaPage = g => {
     const rel = g.services.map(slug => SERVICES.find(s => s.slug === slug)).filter(Boolean);
     const others = GUIAS.filter(x => x.slug !== g.slug);
@@ -254,7 +257,7 @@ module.exports = function (ctx) {
       </div>` : ''}
       ${g.body}
       <div class="cta">
-        <p><strong>Precisa deste serviço?</strong> Mande uma mensagem com a cidade e o tipo de imóvel. Respondemos no mesmo dia útil.</p>
+        <p><strong>Precisa deste serviço?</strong> Mande uma mensagem com a cidade e o tipo de imóvel e receba a proposta com escopo, valor e prazo.</p>
         <a class="btn btn-gold" href="${waFor(g.wa)}" target="_blank" rel="noopener">Falar no WhatsApp ${ARROW}</a>
       </div>
       <div class="faq">
@@ -263,7 +266,7 @@ module.exports = function (ctx) {
       </div>
       <h2>Serviços relacionados</h2>
       <div class="rel">
-        ${rel.map(s => `<a href="${svcHref(s)}">${s.nav}</a>`).join('\n        ')}
+        ${rel.map(s => `<a href="${svcHref(s)}">${s.nav}</a>`).join('\n        ')}${comMatricula(g.services) ? '\n        <a href="/analise-de-matricula/">Análise prévia de matrícula</a>' : ''}
       </div>
       <h2>Outros guias</h2>
       <div class="rel">
@@ -347,7 +350,7 @@ module.exports = function (ctx) {
       <h2>Guias técnicos sobre este assunto</h2>
     </div>
     <div class="rel-grid">
-      ${list.map(g => `<a class="rel" href="/guias/${g.slug}/"><b>${g.title}</b>${ARROW}</a>`).join('\n      ')}
+      ${list.map(g => `<a class="rel" href="/guias/${g.slug}/"><b>${g.title}</b>${ARROW}</a>`).join('\n      ')}${comMatricula([s.slug]) ? `\n      <a class="rel" href="/analise-de-matricula/"><b>Análise prévia de matrícula do imóvel</b>${ARROW}</a>` : ''}
     </div>
   </div>
 </section>

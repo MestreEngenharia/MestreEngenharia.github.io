@@ -4,8 +4,8 @@
 module.exports = [
   {
     slug: "inss-de-obra-como-calcular-e-reduzir",
-    title: "INSS de obra: como calcular, quanto se paga e como reduzir dentro da lei (guia 2026)",
-    seoTitle: "INSS de Obra 2026: Como Calcular e Como Reduzir",
+    title: "INSS de obra: como calcular, quanto se paga e como reduzir dentro da lei (guia 2027)",
+    seoTitle: "INSS de Obra 2027: Como Calcular e Como Reduzir",
     desc: "Como a Receita calcula o INSS de obra no SERO: área, VAU, mão de obra presumida e 36,8%. Veja o que reduz: fator social, decadência e fator de ajuste.",
     resumo: "O INSS de obra é calculado no SERO por aferição indireta: a Receita aplica o custo de referência (VAU) sobre a área da construção, presume a mão de obra (20% do custo na alvenaria) e cobra, em regra, 36,8% sobre essa remuneração. Fator social, decadência, créditos e fator de ajuste reduzem o valor, que pode chegar a zero.",
     crumb: "INSS de obra: como calcular",
@@ -15,7 +15,7 @@ module.exports = [
     published: "2026-11-15",
     services: ["inss", "regularizacao", "incorporacao"],
     wa: "ajuda com o INSS da minha obra (cálculo, redução e CND)",
-    keywords: "inss de obra, como calcular inss de obra, inss de obra pessoa física, inss de obra 2026, cálculo do inss de obra, fator de ajuste inss de obra, fator social, decadência inss de obra, inss de obra antiga, VAU, RMT, SERO, CNO, CND de obra, ARO, regularização de obra na Receita Federal",
+    keywords: "inss de obra, como calcular inss de obra, inss de obra pessoa física, inss de obra 2027, cálculo do inss de obra, fator de ajuste inss de obra, fator social, decadência inss de obra, inss de obra antiga, VAU, RMT, SERO, CNO, CND de obra, ARO, regularização de obra na Receita Federal",
     body: `
 <h2>O que é o INSS de obra e quem precisa pagar?</h2>
 <p>INSS de obra é o nome popular das contribuições previdenciárias que incidem sobre a mão de obra usada em uma construção (Lei nº 8.212/1991). Quem responde por elas é o responsável pela obra: a pessoa física que construiu a própria casa, a construtora na empreitada total ou o incorporador. A apuração é feita no SERO, o Serviço Eletrônico para Aferição de Obras da Receita Federal, regulado pela IN RFB nº 2.021/2021.</p>
@@ -101,7 +101,7 @@ module.exports = [
   <li><strong>Pagamento:</strong> DARF com vencimento no dia 20 do mês seguinte, ou parcelamento em até 60 vezes.</li>
   <li><strong>Certidão:</strong> CND, ou CPEND quando há parcelamento, emitida pela internet e válida por 180 dias. Com ela o cartório averba a construção.</li>
 </ol>
-<p>Os detalhes de cada etapa estão nos guias <a href="/guias/afericao-de-obra-sero/">Aferição de obra no SERO</a>, <a href="/guias/valor-da-cnd-de-obra-2026/">Valor da CND de obra em 2026</a> e <a href="/guias/habite-se-obra-pronta/">Habite-se para obra pronta</a>.</p>
+<p>Os detalhes de cada etapa estão nos guias <a href="/guias/afericao-de-obra-sero/">Aferição de obra no SERO</a>, <a href="/guias/valor-da-cnd-de-obra-2026/">Valor da CND de obra em 2027</a> e <a href="/guias/habite-se-obra-pronta/">Habite-se para obra pronta</a>.</p>
 
 <h2>Recebi um Aviso de Regularização de Obra (ARO). E agora?</h2>
 <p>Desde julho de 2019 as prefeituras enviam à Receita, pelo SisobraPref, os alvarás e os habite-se que emitem. A Receita cruza esses dados com o CNO e manda o ARO pela caixa postal do e-CAC, com os dados da obra e um prazo. Antes de abrir o SERO e transmitir qualquer coisa, vale conferir três pontos: se parte do período já caducou, se existem recolhimentos que podem virar crédito e se a área e a categoria informadas estão certas. Depois de transmitida, a declaração só muda por retificação, que tem restrições.</p>

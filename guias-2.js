@@ -45,7 +45,7 @@ module.exports = [
 <p>A expressão "estudo de viabilidade técnica" também é usada na área de propriedade industrial e inovação, para avaliar se uma invenção ou produto pode ser produzido. Este guia trata do EVTE de empreendimentos imobiliários, que é o que a Mestre Engenharia elabora. Veja o serviço completo em <a href="/servicos/incorporacao.html">Incorporação e Viabilidade</a>.</p>`,
     faq: [
       { q: "Qual a diferença entre EVTE e estudo de viabilidade técnica?", a: "O estudo de viabilidade técnica (EVT) responde se e como o empreendimento pode ser construído. O EVTE acrescenta a parte econômica: custos, receitas, fluxo de caixa e retorno. Para decidir um investimento, é o EVTE que importa." },
-      { q: "Quanto custa um EVTE?", a: "Depende do porte do empreendimento, da quantidade de cenários e da disponibilidade de dados do terreno. Enviamos a proposta em até um dia útil após conhecer o terreno e o produto pretendido." },
+      { q: "Quanto custa um EVTE?", a: "Depende do porte do empreendimento, da quantidade de cenários e da disponibilidade de dados do terreno. Enviamos a proposta depois de conhecer o terreno e o produto pretendido." },
       { q: "Quanto tempo leva?", a: "Um estudo preliminar, suficiente para decidir a compra de um terreno, é mais rápido que o estudo completo para captação de recursos. O prazo é definido na proposta conforme a complexidade e os dados disponíveis." },
       { q: "O EVTE serve para apresentar ao banco ou ao investidor?", a: "Sim. Ele é elaborado com premissas rastreáveis, fontes citadas e indicadores usuais do mercado (VGV, TIR, VPL, payback e exposição de caixa), no formato que instituições financeiras e investidores analisam." },
       { q: "Como fazer um estudo de viabilidade técnica e econômica?", a: "O estudo parte do terreno e da legislação (zoneamento, índices e restrições), define o produto possível, estima custos (terreno, projeto, obra pelo CUB, taxas e vendas), receitas (VGV) e prazos, e calcula TIR, VPL, payback e exposição de caixa, com todas as premissas documentadas." },
@@ -104,15 +104,15 @@ module.exports = [
       { q: "O que é a área aferida na DISO e no SERO?", a: "A DISO era a declaração antiga usada antes do SERO. A área aferida é a área considerada no cálculo da remuneração presumida. Hoje ela é informada diretamente no SERO, que substituiu a DISO." },
       { q: "Quanto tempo leva a aferição?", a: "Com os documentos em mãos (matrícula, projeto ou levantamento da área, notas fiscais, ART e comprovantes do período), o preenchimento e a emissão da CND levam poucos dias. A parte demorada costuma ser reunir a documentação." },
       { q: "Qual é o fator social na aferição de obra?", a: "O fator social vale para obra de pessoa física (art. 26 da IN RFB 2.021/2021) e reduz a remuneração presumida conforme a área: até 100 m², a Receita considera 20% da remuneração; de 100 a 200 m², 40%. A tabela completa está na página INSS de Obra e CND." },
-      { q: "Qual é o valor do INSS de obra em 2026?", a: "Não existe um valor fixo. O INSS da obra sai da remuneração presumida, calculada pelo custo unitário de referência e pelos percentuais do Anexo I da IN RFB 2.021/2021, menos as reduções a que a obra tem direito: fator social, notas fiscais de concreto usinado e pré-moldados e decadência. O guia Valor da CND de obra em 2026 mostra o cálculo." },
+      { q: "Qual é o valor do INSS de obra em 2027?", a: "Não existe um valor fixo. O INSS da obra sai da remuneração presumida, calculada pelo custo unitário de referência e pelos percentuais do Anexo I da IN RFB 2.021/2021, menos as reduções a que a obra tem direito: fator social, notas fiscais de concreto usinado e pré-moldados e decadência. O guia Valor da CND de obra em 2027 mostra o cálculo." },
       { q: "Como retificar a aferição de obra no SERO?", a: "A retificação é feita no próprio SERO, no e-CAC: abre-se a aferição transmitida, corrigem-se os dados (área, destinação, período, notas fiscais ou documentos) e transmite-se de novo. Em seguida é preciso retificar a DCTFWeb Aferição de Obras correspondente, para que o débito seja ajustado." }
     ]
   },
   {
     slug: "valor-da-cnd-de-obra-2026",
-    title: "Valor da CND de obra em 2026: quanto custa, como tirar e o que reduz o INSS da obra",
-    seoTitle: "Valor da CND de Obra 2026: Quanto Custa e Como Tirar",
-    desc: "Quanto custa a CND de obra em 2026 e como tirar: a certidão é gratuita, o custo é o INSS apurado na aferição no SERO. Veja o cálculo e as reduções.",
+    title: "Valor da CND de obra em 2027: quanto custa, como tirar e o que reduz o INSS da obra",
+    seoTitle: "Valor da CND de Obra 2027: Quanto Custa e Como Tirar",
+    desc: "Quanto custa a CND de obra em 2027 e como tirar: a certidão é gratuita, o custo é o INSS apurado na aferição no SERO. Veja o cálculo e as reduções.",
     resumo: "A CND de obra não tem taxa de emissão: o custo é o INSS apurado na aferição feita no SERO. O valor depende da área, da destinação, do tipo de construção e do custo de referência do mês, e cai com o fator social, as notas fiscais e a decadência. Obra totalmente decadente fecha em zero.",
     crumb: "Valor da CND de obra",
     lead: "A emissão da CND de obra não tem taxa. O que custa é a contribuição previdenciária apurada na aferição, mais os honorários de quem conduz o processo. Este guia mostra do que depende o valor e por que obras parecidas pagam quantias muito diferentes.",
@@ -121,12 +121,12 @@ module.exports = [
     published: "2026-09-14",
     services: ["inss", "regularizacao"],
     wa: "regularização de obra no INSS e emissão da CND",
-    keywords: "valor da CND de obra, quanto custa CND de obra 2026, CND de obra como tirar, o que é CND de obra, como fazer CND de obra antiga, certidão negativa de débito de obra, CND INSS obra, regularização de obra INSS, INSS de obra, aferição",
+    keywords: "valor da CND de obra, quanto custa CND de obra 2027, CND de obra como tirar, o que é CND de obra, como fazer CND de obra antiga, certidão negativa de débito de obra, CND INSS obra, regularização de obra INSS, INSS de obra, aferição",
     body: `
 <h2>A CND é gratuita. O INSS da obra não é</h2>
 <p>A Certidão Negativa de Débitos da obra é emitida sem custo no e-CAC. Ela só sai, porém, depois da aferição no SERO e do pagamento (ou da comprovação de débito zero) das contribuições previdenciárias da construção. Quando alguém pergunta "quanto custa a CND", a resposta verdadeira é: depende de quanto INSS a obra deve.</p>
 
-<h2>Do que depende o valor em 2026</h2>
+<h2>Do que depende o valor em 2027</h2>
 <ul>
   <li><strong>Área e destinação:</strong> a remuneração presumida cresce com a área e muda conforme a obra é residencial unifamiliar, multifamiliar, comercial ou galpão.</li>
   <li><strong>Padrão construtivo e período:</strong> definem o custo unitário de referência usado pela Receita.</li>
@@ -157,9 +157,9 @@ module.exports = [
   },
   {
     slug: "laudo-de-vtn-valor-da-terra-nua",
-    title: "VTN 2026: o que é o Valor da Terra Nua, como é calculado por hectare e quando o laudo é exigido no ITR",
-    seoTitle: "VTN 2026: O Que É o Valor da Terra Nua e o Laudo para o ITR",
-    desc: "O que é VTN (Valor da Terra Nua), como a Receita confere o valor por hectare no ITR 2026 pelo SIPT e quando o laudo pela NBR 14653-3 é exigido.",
+    title: "VTN 2027: o que é o Valor da Terra Nua, como é calculado por hectare e quando o laudo é exigido no ITR",
+    seoTitle: "VTN 2027: O Que É o Valor da Terra Nua e o Laudo para o ITR",
+    desc: "O que é VTN (Valor da Terra Nua), como a Receita confere o valor por hectare no ITR 2027 pelo SIPT e quando o laudo pela NBR 14653-3 é exigido.",
     resumo: "VTN é o Valor da Terra Nua: o valor de mercado do imóvel rural sem construções, benfeitorias, culturas e pastagens cultivadas. É a base de cálculo do ITR. A Receita compara o valor por hectare declarado com o Sistema de Preços de Terras (SIPT), e o laudo técnico pela NBR 14653-3 é a prova aceita quando o valor é questionado.",
     crumb: "Laudo de VTN",
     lead: "VTN é o Valor da Terra Nua: o valor de mercado do imóvel rural sem as construções, benfeitorias, culturas e pastagens cultivadas. Ele é a base de cálculo do ITR, e o laudo técnico é a prova que a Receita aceita quando o valor declarado é questionado.",
@@ -168,7 +168,7 @@ module.exports = [
     published: "2026-09-14",
     services: ["avaliacao", "topografia"],
     wa: "um laudo de VTN",
-    keywords: "laudo de VTN, VTN 2026, o que é VTN, valor da terra nua, VTN por hectare, VTN Santa Catarina, laudo VTN ITR, laudo técnico VTN, SIPT, ITR, avaliação de imóvel rural, NBR 14653-3",
+    keywords: "laudo de VTN, VTN 2027, o que é VTN, valor da terra nua, VTN por hectare, VTN Santa Catarina, laudo VTN ITR, laudo técnico VTN, SIPT, ITR, avaliação de imóvel rural, NBR 14653-3",
     body: `
 <h2>O que é o Valor da Terra Nua</h2>
 <p>A Lei 9.393/1996 define o VTN como o valor do imóvel rural excluídos construções, instalações e benfeitorias, culturas permanentes e temporárias, pastagens cultivadas e florestas plantadas. É sobre esse valor, ajustado pelo grau de utilização da terra, que se calcula o ITR. Quanto mais baixo o VTN declarado, menor o imposto, e é exatamente por isso que a Receita confere.</p>
@@ -200,7 +200,7 @@ module.exports = [
       { q: "Qual o prazo para apresentar o laudo à Receita?", a: "O prazo consta na intimação ou na notificação recebida. Por isso vale manter o laudo pronto antes da entrega do ITR quando o valor declarado for inferior à referência." },
       { q: "O laudo precisa de vistoria no imóvel?", a: "Sim. A NBR 14653-3 exige a vistoria para caracterizar a terra e as benfeitorias a serem excluídas. Sem vistoria o laudo perde fundamentação e pode ser rejeitado." },
       { q: "O que significa VTN?", a: "VTN é a sigla de Valor da Terra Nua: o valor de mercado do imóvel rural sem as construções, benfeitorias, culturas e pastagens cultivadas. É a base de cálculo do ITR." },
-      { q: "Onde consultar o VTN de referência de 2026?", a: "A Receita Federal usa o Sistema de Preços de Terras (SIPT), alimentado por municípios e estados, para comparar o VTN por hectare declarado no ITR. Quando o declarado fica abaixo da referência sem um laudo que o justifique, a Receita pode arbitrar o valor e cobrar a diferença." },
+      { q: "Onde consultar o VTN de referência de 2027?", a: "A Receita Federal usa o Sistema de Preços de Terras (SIPT), alimentado por municípios e estados, para comparar o VTN por hectare declarado no ITR. Quando o declarado fica abaixo da referência sem um laudo que o justifique, a Receita pode arbitrar o valor e cobrar a diferença." },
       { q: "O VTN é calculado por hectare?", a: "Sim. O VTN total do imóvel é o valor por hectare da terra nua multiplicado pela área, e é esse valor por hectare que a Receita compara com a referência do SIPT do município." }
     ]
   },

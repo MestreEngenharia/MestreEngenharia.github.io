@@ -1,5 +1,5 @@
 /* ============================================================
-   Mestre Engenharia — Design System v3 "Cinematic"
+   Mestre Engenharia : Design System v3 "Cinematic"
    Navy #06253D · Gold #BF9428 · Montserrat / Source Sans 3
    Inspiração: SpaceX (escala, escuro), TAG Heuer (luxo, fios
    dourados), Apple (tipografia, respiro). Identidade Mestre.
@@ -953,4 +953,24 @@ html.wa-aberto{overflow:hidden}
   .wa-acoes{position:sticky;bottom:0;background:var(--white);margin:12px -14px 0;padding:10px 14px 14px;box-shadow:0 -10px 20px rgba(255,255,255,.95);flex-wrap:nowrap;gap:8px}
   .wa-acoes .btn{flex:1 1 auto;min-height:48px;padding:10px 12px;font-size:.7rem;letter-spacing:.06em;line-height:1.25}
   .wa-acoes .wa-voltar{flex:0 0 auto}
+}
+
+/* Menu com "Trabalhe conosco" (30/12/2026): entre 1041 e 1240 px os itens ficam numa linha (menos espaço entre eles) */
+@media(min-width:1041px) and (max-width:1240px){nav.menu{gap:18px}nav.menu>a{white-space:nowrap;letter-spacing:.08em}}
+
+/* Resposta ao toque (30/12/2026): no celular, as superficies claras ficam sobre
+   fundo claro liso; o desfoque nao aparece e so gasta processamento */
+@media(max-width:1040px){
+  .lgl,.inc,.scn,.rel,.faq details,.dir-answer,.cat-seg,.g-tile,.cities li,.norms span,.cred span{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+/* Contraste do texto pequeno dourado sobre branco (30/12/2026) */
+.scard .card-cta{color:#80600F}
+.scard .card-cta svg{fill:#80600F}
+/* Leitura e toque no celular (30/12/2026): letra minima maior nos rotulos e area de toque maior no telefone do topo e na trilha */
+@media(max-width:640px){
+  .stat span{font-size:.7rem;letter-spacing:.05em}
+  .seg .seg-tag,.tag-novo,.inc .inc-go,.amb-item .inc-go{font-size:.72rem}
+  .topbar .wrap{padding-top:0;padding-bottom:0}
+  .topbar .tb-left a{padding:10px 14px}
+  .crumb a{padding:12px 6px;margin:-12px -6px}
 }

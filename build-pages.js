@@ -88,6 +88,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <a href="/#sobre">Sobre nós</a>
       <a href="/#faq">Dúvidas</a>
       <a href="/guias/">Guias</a>
+      <a href="/trabalhe-conosco/">Trabalhe conosco</a>
       <a href="/#contato">Contato</a>
     </nav>
     <div class="nav-cta">
@@ -123,6 +124,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h4>Serviços</h4>
         <ul>
           ${SERVICES.map(x => `<li><a href="${svcHref(x)}">${x.nav}${x.novo ? ' <span class="tag-novo">Destaque</span>' : ''}</a></li>`).join('\n          ')}
+          <li><a href="/analise-de-matricula/">Análise de Matrícula</a></li>
         </ul>
       </div>
       <div>
@@ -133,6 +135,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <li><a href="/#faq">Dúvidas frequentes</a></li>
           <li><a href="/guias/">Guias técnicos</a></li>
           <li><a href="/#contato">Contato</a></li>
+          <li><a href="/trabalhe-conosco/">Trabalhe conosco</a></li>
           <li><a href="/politica-de-privacidade/">Política de Privacidade</a></li>
         </ul>
       </div>
@@ -148,7 +151,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
     </div>
     <div class="f-bottom">
-      <span>© 2026 Mestre Engenharia Avaliações e Perícias Ltda · Itajaí e Florianópolis/SC · Todos os direitos reservados. · <a href="/politica-de-privacidade/" style="color:inherit;text-decoration:underline">Política de Privacidade</a></span>
+      <span>© Mestre Engenharia Avaliações e Perícias Ltda · Itajaí e Florianópolis/SC · Todos os direitos reservados. · Revisão 2027 ·<a href="/politica-de-privacidade/" style="color:inherit;text-decoration:underline">Política de Privacidade</a></span>
     </div>
   </div>
 </footer>
@@ -193,7 +196,7 @@ module.exports = function (ctx) {
 <section class="section light">
   <div class="wrap nf-wrap">
     <div class="nf-sug" id="nf-sug"></div>
-    <p class="lead">Escolha um serviço ou fale direto com a nossa equipe. Respondemos no mesmo dia útil.</p>
+    <p class="lead">Escolha um serviço ou fale direto com a nossa equipe pelo WhatsApp.</p>
     <div class="nf-grid" id="nf-grid">
       ${SERVICES.map(x => `<a class="rel" data-slug="${x.slug}" href="${svcHref(x)}"><b>${x.nav}</b>${ARROW}</a>`).join('\n      ')}
     </div>
@@ -235,14 +238,15 @@ module.exports = function (ctx) {
 <section class="section light">
   <div class="wrap">
     <div class="legal">
-      <p><strong>Última atualização:</strong> 6 de setembro de 2026.</p>
+      <p><strong>Última atualização:</strong> 30 de dezembro de 2026.</p>
 
       <h2>1. Quem somos</h2>
       <p>A <strong>Mestre Engenharia Avaliações e Perícias Ltda</strong> ("Mestre Engenharia"), com sede na Rua João Bauer, 498, Sala 810, Centro, Itajaí/SC, é a controladora dos dados pessoais tratados por meio deste site e dos canais de atendimento indicados nele. Para qualquer assunto relacionado a dados pessoais, escreva para <a href="mailto:contato@mestreengenharia.com">contato@mestreengenharia.com</a>.</p>
 
       <h2>2. Quais dados tratamos</h2>
       <h3>2.1 Dados que você nos envia</h3>
-      <p>Este site não possui formulários. O contato acontece por WhatsApp, telefone ou e-mail. Ao falar conosco, você pode nos fornecer nome, telefone, e-mail e informações do seu caso, como endereço e documentos do imóvel, fotos, matrículas, ARTs e dados de processos. Usamos essas informações apenas para entender a demanda, elaborar o orçamento e, se houver contratação, executar o serviço e emitir os laudos.</p>
+      <p>O atendimento a clientes acontece por WhatsApp, telefone ou e-mail. Ao falar conosco, você pode nos fornecer nome, telefone, e-mail e informações do seu caso, como endereço e documentos do imóvel, fotos, matrículas, ARTs e dados de processos. Usamos essas informações apenas para entender a demanda, elaborar o orçamento e, se houver contratação, executar o serviço e emitir os laudos.</p>
+      <p>O único formulário deste site é o cadastro de parceiros técnicos e banco de talentos, na página <a href="/trabalhe-conosco/">Trabalhe conosco</a>. Ele recebe nome, contato, formação, registro profissional, atividades, região de atuação e os documentos que você decidir enviar. Usamos esses dados apenas para avaliar o seu perfil em parcerias técnicas e oportunidades de trabalho na Mestre Engenharia e na NEXITS, empresas do mesmo grupo. O envio passa pelos serviços do Google e o acesso é restrito à gestão.</p>
       <h3>2.2 Dados de navegação</h3>
       <p>O site é hospedado no GitHub Pages (GitHub, Inc.). Como qualquer provedor de hospedagem, o GitHub pode registrar dados técnicos de acesso, como endereço IP, tipo de navegador, data e páginas visitadas, para fins de segurança e operação do serviço, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">política de privacidade do GitHub</a>.</p>
       <h3>2.3 Cookies e mensuração de anúncios</h3>
@@ -253,13 +257,14 @@ module.exports = function (ctx) {
       <ul>
         <li><strong>Atendimento e orçamento:</strong> procedimentos preliminares à contratação, a seu pedido (art. 7º, V, da LGPD).</li>
         <li><strong>Execução dos serviços e emissão de laudos:</strong> execução de contrato e cumprimento de obrigações legais e regulatórias, como registro de ART e guarda de documentos técnicos (art. 7º, II e V).</li>
+        <li><strong>Cadastro de parceiros e talentos:</strong> o seu consentimento, dado no envio do formulário, que pode ser retirado a qualquer momento (art. 7º, I).</li>
         <li><strong>Mensuração de campanhas de anúncios:</strong> legítimo interesse em avaliar a eficiência da divulgação, com a opção de desativação descrita acima (art. 7º, IX).</li>
         <li><strong>Segurança e operação do site:</strong> legítimo interesse do provedor de hospedagem e da Mestre Engenharia (art. 7º, IX).</li>
       </ul>
 
       <h2>4. Com quem compartilhamos</h2>
       <ul>
-        <li><strong>Google LLC</strong> (tag do Google Ads), <strong>GitHub, Inc.</strong> (hospedagem) e <strong>WhatsApp LLC / Meta</strong>, quando você escolhe esse canal de contato. Esses provedores podem processar dados fora do Brasil, com as salvaguardas previstas em suas próprias políticas.</li>
+        <li><strong>Google LLC</strong> (tag do Google Ads e envio do formulário de cadastro), <strong>GitHub, Inc.</strong> (hospedagem) e <strong>WhatsApp LLC / Meta</strong>, quando você escolhe esse canal de contato. Esses provedores podem processar dados fora do Brasil, com as salvaguardas previstas em suas próprias políticas.</li>
         <li><strong>Órgãos públicos, cartórios, juízos e conselhos profissionais</strong>, quando necessário para executar o serviço contratado (por exemplo, Receita Federal, prefeituras, registros de imóveis e CREA).</li>
       </ul>
       <p>Não vendemos nem cedemos dados pessoais para fins de marketing de terceiros.</p>
@@ -267,6 +272,7 @@ module.exports = function (ctx) {
       <h2>5. Por quanto tempo guardamos</h2>
       <ul>
         <li><strong>Contatos sem contratação:</strong> até 12 meses após a última interação, salvo pedido de exclusão antes disso.</li>
+        <li><strong>Cadastro de parceiros e talentos:</strong> por 5 anos, salvo pedido de exclusão antes disso.</li>
         <li><strong>Serviços contratados, laudos e documentos técnicos:</strong> pelo prazo exigido pela legislação profissional, fiscal e pelos prazos prescricionais aplicáveis, que em regra não é inferior a 5 anos.</li>
         <li><strong>Dados de navegação e cookies:</strong> conforme os prazos definidos pelos provedores citados no item 4.</li>
       </ul>
@@ -294,5 +300,16 @@ module.exports = function (ctx) {
   fs.mkdirSync(privDir, { recursive: true });
   fs.writeFileSync(path.join(privDir, 'index.html'), priv, 'utf8');
   console.log('gerado: politica-de-privacidade/index.html');
+
+  /* ---------- Trabalhe conosco · Rede de parceiros (conteúdo em build-trabalhe.js) ---------- */
+  const T = require('./build-trabalhe.js');
+  const tc = head({ title: T.title, desc: T.desc, canonical: SITE + '/' + T.slug })
+    + hero({ crumb: T.crumb, h1: T.h1, p: T.p })
+    + T.corpo('contato@mestreengenharia.com')
+    + footer();
+  const tcDir = path.join(dir, T.slug);
+  fs.mkdirSync(tcDir, { recursive: true });
+  fs.writeFileSync(path.join(tcDir, 'index.html'), tc, 'utf8');
+  console.log('gerado: ' + T.slug + 'index.html');
 };
 module.exports.shell = shell;
